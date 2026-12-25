@@ -1,0 +1,46 @@
+{
+  "name": "@grooveframe/react",
+  "version": "1.0.0",
+  "description": "React component for the <groove-frame> element",
+  "keywords": [
+    "vinyl",
+    "record",
+    "album",
+    "mockup",
+    "3d",
+    "webgl",
+    "react"
+  ],
+  "homepage": "https://jmjhocquard.github.io/grooveframe-next/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jmjhocquard/grooveframe-next.git",
+    "directory": "packages/react"
+  },
+  "bugs": "https://github.com/jmjhocquard/grooveframe-next/issues",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "grooveframe-source": "./src/index.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "dependencies": {
+    "@grooveframe/viewer": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": ">=19"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

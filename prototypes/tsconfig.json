@@ -1,0 +1,16 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2024", "DOM", "DOM.Iterable"],
+    "types": ["node"],
+    "outDir": "../node_modules/.cache/prototypes"
+  },
+  "include": ["**/*.ts"],
+  "references": [
+    { "path": "../packages/core" },
+    { "path": "../packages/export" },
+    { "path": "../packages/renderer" },
+    { "path": "../packages/presets" },
+    { "path": "../packages/viewer" }
+  ]
+}

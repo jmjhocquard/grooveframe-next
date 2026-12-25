@@ -1,0 +1,24 @@
+{
+  "name": "studio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@fontsource-variable/schibsted-grotesk": "^5.3.1",
+    "@grooveframe/core": "workspace:*",
+    "@grooveframe/export": "workspace:*",
+    "@grooveframe/presets": "workspace:*",
+    "@grooveframe/viewer": "workspace:*",
+    "idb": "^8.0.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "client-zip": "^2.6.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0"
+  }
+}

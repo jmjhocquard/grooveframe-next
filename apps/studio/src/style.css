@@ -1,0 +1,1745 @@
+/* biome-ignore-all lint/style/noDescendingSpecificity: the sheet is ordered by place on the screen, not by weight */
+/* Neutral greys only: the interface must never tint the judgement of colour. White marks what is selected. */
+:root {
+  color-scheme: dark;
+  --panel: #262728;
+  --raised: #424548;
+  --line: #55595d;
+  --quiet: #b4b6b8;
+  --ink: #f2f2f1;
+  --column: 356px;
+  --target: 32px;
+  --bar: 48px;
+  font:
+    14px / 1.35 "Schibsted Grotesk Variable",
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+  background: var(--panel);
+}
+@media (pointer: coarse) {
+  :root {
+    --target: 44px;
+    --bar: 56px;
+  }
+  .image .hint {
+    display: none;
+  }
+}
+*,
+::before,
+::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html,
+body,
+#studio {
+  height: 100%;
+  margin: 0;
+}
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+fieldset,
+legend {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  list-style: none;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  min-height: var(--target);
+  padding: 0 12px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--raised);
+  cursor: pointer;
+}
+/* A pressed button is white with dark letters, and stays so under the pointer. */
+button:hover:not(:disabled, [aria-disabled="true"], [aria-pressed="true"], [aria-current]) {
+  background: var(--line);
+}
+button:is(:disabled, [aria-disabled="true"]) {
+  opacity: 0.4;
+  cursor: default;
+}
+:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+[hidden] {
+  display: none;
+}
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.stopped {
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+/* A bar across the window, the package and its settings beside the stage. */
+.studio {
+  position: relative;
+  display: grid;
+  height: 100%;
+  grid-template: "top top areas" var(--bar) "note note note" auto "map stage stage" auto "settings stage stage" minmax(
+      0,
+      1fr
+    ) "settings dock dock" auto / var(--column) minmax(0, 1fr) auto;
+}
+.top,
+.areas {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+.top {
+  grid-area: top;
+  gap: 4px;
+  padding: 0 8px 0 20px;
+}
+.brand {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  margin-right: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+/* The record of the icon in the browser's tab. */
+.brand svg {
+  width: 22px;
+  fill: #8b8e91;
+}
+.brand circle + circle {
+  fill: #f2f2f1;
+}
+.top h1 {
+  flex: 0 1 auto;
+  max-width: 100%;
+  margin: 0 8px;
+  overflow: hidden;
+  font-size: 17px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.open,
+.fold-lanes {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+}
+:is(.open, .fold-lanes) svg {
+  width: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.areas {
+  grid-area: areas;
+  padding-right: 12px;
+}
+.areas ul {
+  display: flex;
+  gap: 4px;
+}
+.areas button {
+  width: 100%;
+  background: none;
+}
+.areas [aria-current],
+.areas .export:hover {
+  background: #f2f2f1;
+  color: #1d1e1f;
+}
+/* What the work is for. An outline, because white areas mark what is selected. */
+.areas .export {
+  border: 1px solid #f2f2f1;
+}
+.areas li:last-child {
+  margin-left: 8px;
+}
+.welcome {
+  display: flex;
+  grid-area: note;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 4px 20px;
+  background: var(--raised);
+}
+.welcome .short {
+  display: none;
+}
+.saving {
+  color: var(--quiet);
+}
+.icon {
+  width: var(--target);
+  padding: 0;
+  background: none;
+}
+.icon:not(:has(svg)) {
+  font-size: 22px;
+}
+.icon svg {
+  display: block;
+  width: 20px;
+  margin: auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.plain {
+  padding: 0 4px;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Map and settings are places of their own in the grid, except in a low window. */
+.column {
+  display: contents;
+}
+
+/* The package laid flat */
+.map {
+  grid-area: map;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.map ul {
+  display: flex;
+  gap: 7px;
+}
+.map ul + ul,
+.map .words {
+  margin-top: 8px;
+}
+.map button {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  padding: 0;
+  background: none;
+  text-align: center;
+}
+.map .name {
+  display: block;
+  padding-top: 3px;
+  color: var(--quiet);
+  font-size: 12.5px;
+  line-height: 1.2;
+}
+.map [aria-current] .name,
+.map button:hover .name {
+  color: #fff;
+}
+.map [aria-current] .name {
+  font-weight: 650;
+}
+.map [aria-current] > :first-child:not(.name) {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+.sheet .face {
+  flex: none;
+  width: 112px;
+}
+.sheet .spine {
+  width: 34px;
+}
+.flat.strip {
+  width: 12px;
+  height: 111px;
+  margin: 0 auto;
+}
+.flat,
+.disc {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+.flat.round,
+.disc {
+  border-radius: 50%;
+}
+.disc {
+  aspect-ratio: 1;
+}
+.disc svg {
+  position: absolute;
+  inset: 0;
+}
+/* A dashed edge and a plus: an image can go here. The ink is chosen against the colour of the material. */
+.flat.empty {
+  outline: 1px dashed #b4b6b8;
+  outline-offset: -1px;
+}
+.flat.empty svg {
+  position: absolute;
+  inset: 0;
+  width: 14px;
+  margin: auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+/* Two panels more, in the same row: the settings need the height. */
+.map.wide .sheet .face {
+  width: 61px;
+}
+.map.wide .sheet .spine {
+  width: 32px;
+}
+.map.wide .flat.strip {
+  width: 8px;
+  height: 60px;
+}
+.map .discs {
+  gap: 6px;
+  scrollbar-width: thin;
+  overflow-x: auto;
+  padding: 4px;
+  margin-inline: -4px;
+}
+.discs .round,
+.discs .small {
+  flex: none;
+  width: 58px;
+}
+.small:not(.round) .name {
+  width: min-content;
+  margin-inline: auto;
+}
+.map .words button {
+  min-height: var(--target);
+  padding: 0 4px;
+  background: var(--raised);
+}
+.map .words li {
+  flex: 1 1 auto;
+}
+.map .words .name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 0;
+  white-space: nowrap;
+  color: var(--ink);
+}
+.words .lit {
+  width: 12px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+}
+.words b {
+  min-width: 17px;
+  padding: 1px 4px;
+  border-radius: 9px;
+  background: #f2f2f1;
+  color: #1d1e1f;
+  font-size: 12px;
+  line-height: 15px;
+}
+.words b::after {
+  content: attr(data-count);
+}
+.words [aria-current] b {
+  background: #1d1e1f;
+  color: #f2f2f1;
+}
+/* One row of small pictures while the whole scene is being set up. */
+.map.brief .parts {
+  display: flex;
+  gap: 6px;
+  margin: -4px;
+  padding: 4px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.map.brief :is(.sheet, .discs) {
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+}
+.map.map.map.brief :is(.face, .round, .small) {
+  width: 34px;
+}
+.map.map.map.brief .spine {
+  width: 24px;
+}
+.map.map.map.brief .flat.strip {
+  width: 6px;
+  height: 34px;
+}
+.map .words [aria-current] {
+  background: #f2f2f1;
+}
+.map .words [aria-current] .name {
+  color: #1d1e1f;
+}
+.kept {
+  margin-top: 8px;
+  color: var(--quiet);
+}
+.map .kept button {
+  display: inline;
+  width: auto;
+}
+
+/* Settings */
+.settings {
+  grid-area: settings;
+  overflow-y: auto;
+  padding: 14px 20px 32px;
+  scrollbar-width: thin;
+}
+.settings h2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 20px;
+  font-weight: 650;
+}
+/* Where a group begins with a choice, the name of the choice is its title. */
+.choice.first {
+  margin-top: 0;
+}
+.choice.first legend {
+  font-weight: 650;
+}
+.settings h2 .plain {
+  font-size: 14px;
+  font-weight: 400;
+}
+.group {
+  padding: 16px 0 6px;
+}
+.group h3,
+.projects h3 {
+  margin-bottom: 6px;
+  font-weight: 650;
+}
+/* The mark of a changed value stands in the margin, so that everything else begins at one edge. */
+.row {
+  display: grid;
+  min-height: calc(var(--target) + 6px);
+  margin-left: -14px;
+  grid-template-columns: 8px 92px minmax(0, 1fr);
+  gap: 6px;
+  align-items: center;
+}
+.scale {
+  grid-template-columns: 8px 92px minmax(0, 1fr) 90px;
+}
+.colour {
+  grid-template-columns: 8px 92px 44px minmax(0, 1fr);
+  /* A button after it gets a column of its own. Without one, all fields end at the same edge. */
+  grid-auto-columns: auto;
+  grid-auto-flow: column;
+}
+.mark {
+  width: 8px;
+  min-height: 0;
+  height: 8px;
+  padding: 0;
+  background: none;
+}
+.mark.changed {
+  position: relative;
+}
+.mark.changed::after {
+  position: absolute;
+  inset: -8px -10px -8px -6px;
+  content: "";
+}
+.mark svg {
+  position: absolute;
+  inset: -3px -1px -3px -5px;
+  width: 14px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mark:hover svg {
+  stroke-width: 2.6;
+}
+button.mark.changed:hover:not(:disabled) {
+  background: none;
+}
+input[type="range"] {
+  width: 100%;
+  height: var(--target);
+  margin: 0;
+  appearance: none;
+  background:
+    linear-gradient(
+      90deg,
+      #0000 calc(min(var(--at, 0), var(--zero, 0)) * 100%),
+      #fff 0 calc(max(var(--at, 0), var(--zero, 0)) * 100%),
+      #0000 0
+    )
+    0 calc(50% + 5px) / 100% 2px no-repeat,
+    /* The place that changes nothing. */ linear-gradient(#b4b6b8, #b4b6b8) calc(var(--zero, 0) * 100%) 50% /
+    min(1px, var(--zero, 0) * 1000px) 18px no-repeat,
+    repeating-linear-gradient(90deg, #8b8e91 0 1px, #0000 1px 10%) 0 50% / 100% 8px no-repeat;
+  cursor: ew-resize;
+}
+input[type="range"]::-webkit-slider-thumb {
+  width: 5px;
+  height: 20px;
+  appearance: none;
+  border-radius: 1px;
+  background: #fff;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 5px;
+  height: 20px;
+  border: 0;
+  border-radius: 1px;
+  background: #fff;
+}
+.value {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.number,
+.hex,
+.words input,
+.words textarea,
+.this input,
+select {
+  width: 100%;
+  height: var(--target);
+  padding: 0 6px;
+  border: 1px solid #8b8e91;
+  border-radius: 3px;
+  background: #1d1e1f;
+}
+.number {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.unit {
+  flex: 0 0 32px;
+  color: var(--quiet);
+  font-size: 13px;
+}
+.words textarea {
+  height: auto;
+  padding: 6px;
+  resize: vertical;
+}
+.well {
+  position: relative;
+  height: 28px;
+  overflow: hidden;
+  border: 1px solid #8b8e91;
+  border-radius: 3px;
+  background: #0000;
+}
+.well::before {
+  position: absolute;
+  inset: calc((1 - var(--fill)) * 100%) 0 0;
+  background: var(--dye);
+  content: "";
+}
+.well input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.well:focus-within {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+input[role="switch"] {
+  width: 40px;
+  height: 22px;
+  margin: 0;
+  appearance: none;
+  justify-self: end;
+  border: 1px solid #8b8e91;
+  border-radius: 3px;
+  background: linear-gradient(#8b8e91, #8b8e91) 2px 50% / 16px 16px no-repeat;
+  cursor: pointer;
+}
+input[role="switch"]:checked {
+  background: #f2f2f1 linear-gradient(#1d1e1f, #1d1e1f) 20px 50% / 16px 16px no-repeat;
+}
+/* The room above the label is a margin, because a legend stands on the edge of its fieldset. */
+.choice {
+  margin-top: 12px;
+  padding: 0 0 6px;
+}
+.choice legend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: -14px;
+  padding-bottom: 7px;
+}
+.choice.kinds {
+  padding: 0;
+}
+.choice > div {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  gap: 4px;
+}
+.choice label {
+  position: relative;
+  cursor: pointer;
+}
+.choice input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.choice label > span {
+  display: grid;
+  min-height: var(--target);
+  padding: 2px 4px;
+  place-items: center;
+  border-radius: 3px;
+  background: var(--raised);
+  font-size: 13px;
+  text-align: center;
+}
+.choice input:checked + span {
+  background: #f2f2f1;
+  color: #1d1e1f;
+}
+.choice input:focus-visible + span {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+.pictures label > span {
+  gap: 4px;
+  padding: 6px 4px;
+}
+.pictures .disc {
+  width: 46px;
+}
+.pictures label > span:has(.sample) {
+  align-content: start;
+  height: 100%;
+  padding: 3px 3px 5px;
+  line-height: 1.15;
+}
+.sample {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 2px;
+}
+.sample.own {
+  border: 1px dashed #8b8e91;
+}
+/* The reason has to be legible, so only the picture is dimmed. */
+.choice input:disabled + span {
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--quiet);
+  cursor: default;
+}
+.choice input:disabled + span > :is(img, .sample) {
+  opacity: 0.35;
+}
+.choice small,
+.moves small {
+  display: block;
+  font-size: 12px;
+  line-height: 1.2;
+}
+.moves button:disabled {
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--quiet);
+  opacity: 1;
+}
+.moves button {
+  padding-block: 4px;
+}
+.wide {
+  width: 100%;
+  margin: 6px 0;
+}
+.strong,
+.done {
+  background: #f2f2f1;
+  color: #1d1e1f;
+}
+.strong:hover:not(:disabled, [aria-disabled="true"]),
+.done:hover {
+  background: #fff;
+}
+.actions,
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px 0;
+}
+.hint {
+  padding: 4px 0;
+  color: var(--quiet);
+}
+.hint:empty,
+.notes:empty {
+  padding: 0;
+}
+.image {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0;
+  padding: 8px;
+  border: 1px dashed #8b8e91;
+  border-radius: 4px;
+}
+.image.over {
+  background: var(--raised);
+  border-color: #fff;
+}
+.take {
+  flex: 1 0 auto;
+}
+.image form {
+  display: flex;
+  flex: 1 0 100%;
+  gap: 6px;
+}
+.image form input {
+  flex: 1;
+  min-width: 0;
+}
+.map .over > button {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+.image img {
+  /* No menu for it: opened as a page of its own, an SVG from a project file could run a script. */
+  pointer-events: none;
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+.moves [aria-pressed="true"] {
+  background: #f2f2f1;
+  color: #1d1e1f;
+}
+.moves {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+.stickers li {
+  display: flex;
+  gap: 2px;
+  margin-bottom: 4px;
+}
+.entry {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  text-align: left;
+}
+.stored .entry {
+  display: block;
+}
+.entry small {
+  display: block;
+  color: var(--quiet);
+  font-size: 12.5px;
+}
+.chip {
+  width: 24px;
+  height: 24px;
+  flex: none;
+}
+.chip.circle {
+  border-radius: 50%;
+}
+.asked {
+  display: grid;
+  gap: 5px;
+  padding: 10px 0 4px;
+}
+.asked input {
+  width: 100%;
+  height: var(--target);
+  padding: 0 6px;
+  border: 1px solid #8b8e91;
+  border-radius: 3px;
+  background: #1d1e1f;
+}
+.asked .hint {
+  padding: 0;
+}
+summary {
+  display: list-item;
+  min-height: var(--target);
+  padding: 6px 0;
+  cursor: pointer;
+}
+.code pre {
+  max-height: 220px;
+  overflow: auto;
+  margin: 6px 0;
+  padding: 10px;
+  border-radius: 4px;
+  background: #1d1e1f;
+  font-size: 12px;
+}
+.job {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.job progress {
+  flex: 1;
+  accent-color: #f2f2f1;
+}
+
+/* Stage, proof and dock */
+main {
+  position: relative;
+  display: grid;
+  grid-area: stage;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+.stage {
+  position: relative;
+  overflow: hidden;
+  background: var(--backdrop);
+}
+.stage groove-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+}
+/*
+ * The element gets the shape of the picture that will be saved. It fits its view to its own shape in the same way as a
+ * picture, so what stands in the frame is the picture, and not a guess at it.
+ */
+.stage.framed {
+  container-type: size;
+  background: #1d1e1f;
+}
+.framed groove-frame {
+  --around: clamp(16px, 8cqmin, 32px);
+  --across: min(100cqw - var(--around), (100cqh - var(--around)) * var(--ratio));
+  width: var(--across);
+  height: calc(var(--across) / var(--ratio));
+  margin: auto;
+  outline: 1px solid #f2f2f1;
+}
+.framed .clear {
+  background: repeating-conic-gradient(#5c5d5f 0 25%, #727477 0 50%) 0 0 / 20px 20px;
+}
+/* The selected sticker */
+.held {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+/* A dark line under the white one, for light sleeves. */
+.held .under {
+  stroke: #1d1e1fb3;
+  stroke-width: 4;
+}
+.held :is(.body, .reach-of) {
+  stroke: none;
+  pointer-events: all;
+  touch-action: none;
+}
+.held .body {
+  cursor: move;
+}
+.held .turner {
+  cursor: grab;
+}
+.held .mover {
+  cursor: move;
+}
+.held g circle:not(.reach-of) {
+  fill: #f2f2f1;
+  stroke: #1d1e1f;
+  stroke-width: 1;
+}
+.held path {
+  stroke: #1d1e1f;
+}
+/* What belongs to the stage stands below it, never on the product. */
+.tools {
+  container: tools / inline-size;
+  border-top: 1px solid var(--line);
+  background: var(--panel);
+}
+.tools > div {
+  display: flex;
+  min-height: calc(var(--target) + 12px);
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  padding: 5px 12px;
+}
+.views,
+.turned,
+.turns {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.views > span {
+  margin-right: 6px;
+  color: var(--quiet);
+}
+.views [aria-pressed="true"] {
+  background: #f2f2f1;
+  color: #1d1e1f;
+}
+.turned {
+  gap: 4px;
+}
+.framing {
+  flex: 1 1 180px;
+  color: var(--quiet);
+}
+.turns {
+  margin-left: auto;
+}
+.turns .more {
+  display: none;
+}
+.turns .icon svg {
+  width: 24px;
+}
+/* Too narrow for all of it: the buttons that turn come when they are asked for, in a line of their own. */
+@container tools (max-width: 620px) {
+  .turns .more {
+    display: block;
+    order: 1;
+  }
+  .turns:not(.shown) .icon:not(.more) {
+    display: none;
+  }
+  .turns.shown {
+    flex: 1 0 100%;
+    order: 1;
+    justify-content: flex-end;
+  }
+}
+@container tools (max-width: 480px) {
+  .views > span {
+    display: none;
+  }
+  .views button {
+    padding: 0 9px;
+  }
+  .tools > div {
+    gap: 4px 6px;
+    padding-inline: 8px;
+  }
+}
+.notes {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  max-width: 50%;
+  padding: 8px 12px;
+  border-radius: 4px;
+  background: var(--panel);
+}
+.proof {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  overflow: hidden;
+  grid-template-rows: minmax(0, 1fr) auto;
+  background: #5c5d5f;
+}
+.bench {
+  display: grid;
+  /* The handle that turns reaches this far out, on every side. */
+  --stem: 24px;
+  margin: 40px;
+  place-items: center;
+  container-type: size;
+}
+.surface {
+  position: relative;
+  width: min(100cqw, 100cqh * var(--ratio));
+  aspect-ratio: var(--ratio);
+  cursor: move;
+  touch-action: none;
+}
+.surface.round,
+.surface.round .cut {
+  border-radius: 50%;
+}
+.surface img {
+  pointer-events: none;
+}
+.cut {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  outline: 1px solid #fff;
+}
+.frame {
+  outline: 1px dashed #fffc;
+  pointer-events: none;
+}
+.handle {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  margin: -7px;
+  border: 1px solid #1d1e1f;
+  background: #fff;
+  cursor: nwse-resize;
+  pointer-events: auto;
+  touch-action: none;
+}
+.handle::after {
+  position: absolute;
+  inset: -15px;
+  content: "";
+}
+.handle.ne,
+.handle.sw {
+  cursor: nesw-resize;
+}
+.nw {
+  top: 0;
+  left: 0;
+}
+.ne {
+  top: 0;
+  left: 100%;
+}
+.sw {
+  top: 100%;
+  left: 0;
+}
+.se {
+  top: 100%;
+  left: 100%;
+}
+.handle.turn {
+  border-radius: 50%;
+  cursor: grab;
+}
+.stem {
+  position: absolute;
+  width: var(--stem);
+  border-top: 1px solid #fff;
+  outline: 1px solid #1d1e1f80;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+.guides,
+.guides > * {
+  position: absolute;
+  pointer-events: none;
+}
+.guides {
+  inset: 0;
+}
+.bleed {
+  border: 1px solid #000;
+  outline: 1px solid #fff;
+}
+.safe {
+  border: 1px dashed #000;
+  outline: 1px dashed #fff;
+  outline-offset: -2px;
+}
+.round .bleed,
+.round .safe,
+.hole {
+  border-radius: 50%;
+}
+.hole {
+  top: 50%;
+  left: 50%;
+  border: 1px solid #000;
+  aspect-ratio: 1;
+  background: #5c5d5f;
+  transform: translate(-50%, -50%);
+}
+.fold {
+  top: 50%;
+  padding: 4px 8px;
+  background: var(--panel);
+  writing-mode: vertical-rl;
+}
+.fold.left {
+  right: calc(100% + 6px);
+  transform: translateY(-50%) rotate(180deg);
+}
+.fold.right {
+  left: calc(100% + 6px);
+  transform: translateY(-50%);
+}
+/* Below the surface and never on it, so that no handle is covered. */
+.proof-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background: var(--panel);
+}
+.proof-bar button {
+  flex: none;
+}
+.proof-bar [aria-pressed="true"] {
+  background: #f2f2f1;
+  color: #1d1e1f;
+}
+.proof-words {
+  flex: 1;
+}
+.proof-help {
+  color: var(--quiet);
+}
+.dock {
+  grid-area: dock;
+  max-height: 40vh;
+  overflow: auto;
+  padding: 10px 16px 14px;
+  background: var(--panel);
+}
+.transport {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.transport button {
+  flex: none;
+}
+.play {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 650;
+}
+.play svg {
+  width: 12px;
+  fill: currentColor;
+}
+.transport select {
+  width: auto;
+  min-width: 0;
+}
+.transport .lane {
+  flex: 1;
+  margin-right: 16px;
+}
+.adding {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.clock {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+/* As high as the first line that a movement brings, so that nothing jumps when one is added. */
+.nothing {
+  min-height: calc(var(--target) + 12px);
+  padding-top: 8px;
+}
+.lanes {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  row-gap: 4px;
+  align-items: center;
+  padding: 8px 8px 0 0;
+}
+.line {
+  display: contents;
+}
+.lane {
+  position: relative;
+  height: var(--target);
+  background: #1d1e1f;
+}
+.lane.time {
+  background: none;
+}
+.lane.time input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  height: 100%;
+  opacity: 0;
+}
+.lane.time:focus-within {
+  outline: 2px solid #fff;
+}
+.second {
+  position: absolute;
+  bottom: 2px;
+  padding-left: 3px;
+  border-left: 1px solid #8b8e91;
+  color: var(--quiet);
+  font-size: 12px;
+}
+.head {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #fff;
+}
+.clip {
+  position: absolute;
+  min-width: 24px;
+  top: 2px;
+  bottom: 2px;
+  display: flex;
+  min-height: 0;
+  justify-content: space-between;
+  padding: 0;
+  background: #a3a6a9;
+  cursor: grab;
+  touch-action: none;
+}
+.clip[aria-pressed="true"] {
+  background: #f2f2f1;
+}
+.reach {
+  flex: 1;
+  align-self: center;
+  overflow: hidden;
+  color: #1d1e1f;
+  font-size: 12.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.grip {
+  flex: none;
+  width: 8px;
+  height: 100%;
+  border-inline: 2px solid #1d1e1f66;
+  cursor: ew-resize;
+}
+
+/* Messages and projects */
+.message {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  max-width: min(560px, 90vw);
+  padding: 10px 16px;
+  transform: translateX(-50%);
+  border-radius: 4px;
+  background: #f2f2f1;
+  color: #1d1e1f;
+}
+.message:empty {
+  padding: 0;
+}
+.message .icon {
+  color: inherit;
+}
+.message.bad {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  border-left: 6px solid #1d1e1f;
+  font-weight: 650;
+}
+.projects {
+  width: min(880px, 94vw);
+  max-height: 90vh;
+  padding: 20px 24px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--panel);
+  color: inherit;
+}
+.projects[aria-busy="true"] {
+  cursor: progress;
+}
+.projects[aria-busy="true"] :is(ul, form, .actions) {
+  opacity: 0.55;
+  pointer-events: none;
+}
+.projects::backdrop {
+  background: #000a;
+}
+.projects header {
+  display: flex;
+  justify-content: space-between;
+}
+.projects h2 {
+  font-size: 22px;
+  font-weight: 650;
+}
+.projects h3 {
+  margin-top: 20px;
+}
+.this {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  gap: 8px;
+  align-items: center;
+}
+/* However many there are, the examples stay near. */
+.stored {
+  max-height: 248px;
+  overflow-y: auto;
+  padding: 3px;
+  margin: -3px;
+  scrollbar-width: thin;
+}
+.presets {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 10px;
+}
+.presets button {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  align-content: start;
+  gap: 4px;
+  padding: 0 0 8px;
+  background: none;
+  text-align: left;
+}
+.presets img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  background: var(--raised);
+}
+.presets span {
+  color: var(--quiet);
+}
+.stored li {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+/* The name of the studio gives way to the name of the project. */
+@media (max-width: 1100px) {
+  .brand {
+    margin-right: 6px;
+  }
+  .brand span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+/* A laptop: a smaller map leaves more room for the settings. */
+@media (min-width: 761px) and (max-height: 960px) {
+  .sheet .face {
+    width: 80px;
+  }
+  .sheet .spine {
+    width: 34px;
+  }
+  .flat.strip {
+    width: 9px;
+    height: 79px;
+  }
+  .discs .round,
+  .discs .small {
+    width: 48px;
+  }
+}
+/* An upright tablet: the stage has the whole width, the map and the settings stand side by side under it. */
+@media (min-width: 761px) and (max-width: 1100px) and (orientation: portrait) {
+  .studio {
+    grid-template:
+      "top top areas" var(--bar) "note note note" auto "stage stage stage" minmax(0, 1.05fr) "dock dock dock" auto
+      "map settings settings" minmax(0, 1fr) / var(--column) minmax(0, 1fr) auto;
+  }
+  .map {
+    overflow-y: auto;
+    border-right: 1px solid var(--line);
+    border-bottom: 0;
+    scrollbar-width: thin;
+  }
+  /* The whole scene is set up: the parts are one line above settings that have the width of the window. */
+  .studio.scene {
+    grid-template:
+      "top top areas" var(--bar) "note note note" auto "stage stage stage" minmax(0, 1.05fr) "dock dock dock" auto
+      "map map map" auto "settings settings settings" minmax(0, 1fr) / var(--column) minmax(0, 1fr) auto;
+  }
+  .scene .map {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding-block: 6px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .scene .map .words {
+    flex: 1;
+    margin: 0;
+  }
+  .scene .panel {
+    columns: 2;
+    column-gap: 40px;
+  }
+  .scene :is(.choice, .row, .image, .moves, .asked) {
+    break-inside: avoid;
+  }
+  /* A title stays with what it names. */
+  .scene h3 {
+    break-after: avoid;
+  }
+}
+/* A phone: stage above, the areas of the scene in a row of their own, the map as a strip, settings below */
+@media (max-width: 760px) {
+  .studio {
+    --stage: 38vh;
+  }
+  /* Open clips take their height from the stage, or nothing would be left of the settings. */
+  .studio:has(.lanes) {
+    --stage: 29vh;
+  }
+  .studio {
+    grid-template:
+      "top" var(--bar) "note" auto "stage" var(--stage) "dock" auto "areas" auto "map" auto "settings" minmax(
+        0,
+        1fr
+      )
+      / minmax(0, 1fr);
+  }
+  .top {
+    padding: 0 8px;
+  }
+  .top h1 {
+    flex: 1;
+  }
+  .areas {
+    padding: 6px 12px 0;
+    border-bottom: 0;
+  }
+  .areas ul {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .areas li:last-child {
+    margin-left: 0;
+  }
+  .areas button {
+    padding: 0 4px;
+    background: var(--raised);
+  }
+  .welcome {
+    padding: 2px 4px 2px 12px;
+  }
+  .welcome p {
+    flex: 1;
+  }
+  .welcome .long {
+    display: none;
+  }
+  .welcome .short {
+    display: inline;
+  }
+  .map {
+    padding: 6px 12px;
+  }
+  /* The pictures are a strip that scrolls. What has no picture stands still below it, always in view. */
+  .parts {
+    display: flex;
+    gap: 8px;
+    margin: 0 -12px;
+    padding: 4px 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .map .parts ul {
+    flex: none;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+  .sheet .face,
+  .map.wide .sheet .face,
+  .discs .round,
+  .discs .small {
+    width: 46px;
+  }
+  .sheet .spine,
+  .map.wide .sheet .spine {
+    width: 34px;
+  }
+  .flat.strip,
+  .map.wide .flat.strip {
+    height: 45px;
+  }
+  .map .name {
+    white-space: nowrap;
+  }
+  /* A long name gets the room it needs, in one line. */
+  .map.map .parts li:has(.name) {
+    width: auto;
+    min-width: 46px;
+  }
+  .parts .small:not(.round) .name {
+    width: auto;
+  }
+  .parts li:has(.name) > button > .flat:not(.strip),
+  .parts li:has(.name) > button > .disc {
+    width: 46px;
+    margin-inline: auto;
+  }
+  .map .words {
+    display: grid;
+    margin-top: 4px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .map .words button {
+    padding: 0 2px;
+  }
+  .map .words .name {
+    gap: 3px;
+    white-space: normal;
+  }
+  .map.brief .parts {
+    margin: 0 -12px;
+    padding: 4px 12px;
+  }
+  .bench {
+    --stem: 18px;
+    margin: 30px;
+  }
+  .proof-bar {
+    padding: 6px 8px;
+  }
+  .proof-words {
+    font-size: 12.5px;
+    text-align: center;
+  }
+  .proof-help .keys,
+  .proof-help.with-guides {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .dock {
+    max-height: 31vh;
+    padding: 6px 12px;
+  }
+  .transport {
+    flex-wrap: wrap;
+    gap: 6px 8px;
+  }
+  /* Too narrow to aim at, it takes a line of its own. */
+  .transport .lane {
+    flex-basis: 56px;
+    margin-right: 8px;
+  }
+  .transport button {
+    padding: 0 9px;
+  }
+  .adding {
+    flex: 1 0 100%;
+    order: 1;
+  }
+  .adding select {
+    flex: 1;
+  }
+  .this {
+    grid-template-columns: 1fr 1fr;
+  }
+  .this :is(label, input) {
+    grid-column: 1 / -1;
+  }
+}
+/* A low window: too little height for a map that stands still. It scrolls with the settings, and covers nothing. */
+@media (min-width: 761px) and (max-height: 700px) {
+  .studio {
+    grid-template: "top top areas" var(--bar) "note note note" auto "column stage stage" minmax(0, 1fr) "column dock dock" auto / var(
+        --column
+      ) minmax(0, 1fr) auto;
+  }
+  .column {
+    display: block;
+    overflow-y: auto;
+    grid-area: column;
+    background: var(--panel);
+    scrollbar-width: thin;
+  }
+  .settings {
+    overflow: visible;
+  }
+}
+@media (max-width: 760px) and (max-height: 560px) {
+  html,
+  body,
+  #studio {
+    height: auto;
+  }
+  html {
+    scroll-padding-top: 42dvh;
+  }
+  .studio {
+    --stage: 40dvh;
+  }
+  /* Cropping needs the whole window for a while. The settings follow below it. */
+  html:has(.proof) {
+    scroll-padding-top: 0;
+  }
+  .studio:has(.proof) {
+    --stage: 100dvh;
+  }
+  .stage:has(~ .proof) {
+    position: relative;
+    grid-row: stage;
+    visibility: hidden;
+  }
+  .proof-help {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .studio {
+    height: auto;
+    grid-template:
+      "top" var(--bar) "note" auto "stage" var(--stage) "tools" auto "dock" auto "areas" auto "map" auto "settings" auto
+      / minmax(0, 1fr);
+  }
+  /* Only the picture stays while the page scrolls, down to its end. */
+  main {
+    display: contents;
+  }
+  .stage {
+    position: sticky;
+    z-index: 1;
+    top: 0;
+    height: var(--stage);
+    grid-row: stage-start / -1;
+    grid-column: 1;
+    align-self: start;
+  }
+  .tools {
+    grid-area: tools;
+  }
+  .proof {
+    position: relative;
+    grid-area: stage;
+  }
+  .bench {
+    margin: 28px;
+  }
+  .dock {
+    max-height: none;
+  }
+  .settings {
+    overflow: visible;
+  }
+}
+@media (forced-colors: active) {
+  input[type="range"],
+  input[type="range"]::-webkit-slider-thumb,
+  input[role="switch"] {
+    appearance: auto;
+  }
+  input[role="switch"] {
+    width: 24px;
+    height: 24px;
+  }
+  .well,
+  .chip,
+  .disc,
+  .flat,
+  .cut {
+    forced-color-adjust: none;
+  }
+  .lane {
+    border-bottom: 1px solid CanvasText;
+  }
+  .head {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+  button[aria-pressed="true"] {
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+  button,
+  .choice label > span {
+    border: 1px solid ButtonText;
+  }
+  :is(.map, .areas) [aria-current],
+  .choice input:checked + span {
+    outline: 3px solid Highlight;
+  }
+}

@@ -1,0 +1,13 @@
+node_modules/
+dist/
+*.tsbuildinfo
+captures/
+test-results/
+.env*
+.local/
+.omc/
+.sprint/
+NEXT_SESSION_PROMPT.md
+__pycache__/
+standalone/
+playwright-report/

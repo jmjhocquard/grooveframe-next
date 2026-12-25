@@ -1,0 +1,16 @@
+{
+  "name": "grooveframe-example-astro",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@grooveframe/core": "^1.0.0",
+    "@grooveframe/viewer": "^1.0.0",
+    "astro": "^7.5.3"
+  },
+  "devDependencies": {}
+}

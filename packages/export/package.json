@@ -1,0 +1,39 @@
+{
+  "name": "@grooveframe/export",
+  "version": "1.0.0",
+  "description": "Films and picture sequences of a configured vinyl record, made in the browser",
+  "keywords": [
+    "vinyl",
+    "record",
+    "album",
+    "mockup",
+    "3d",
+    "webgl"
+  ],
+  "homepage": "https://jmjhocquard.github.io/grooveframe-next/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jmjhocquard/grooveframe-next.git",
+    "directory": "packages/export"
+  },
+  "bugs": "https://github.com/jmjhocquard/grooveframe-next/issues",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "grooveframe-source": "./src/index.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "dependencies": {
+    "@grooveframe/core": "workspace:*",
+    "@grooveframe/renderer": "workspace:*",
+    "client-zip": "^2.6.0",
+    "mediabunny": "^1.66.8"
+  }
+}

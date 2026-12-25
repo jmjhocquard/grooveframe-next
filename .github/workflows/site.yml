@@ -1,0 +1,57 @@
+# Puts the site of an existing release online again, for instance to go back to the one before.
+name: Site
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release whose site to publish, such as v1.0.0
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: site
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: refs/tags/${{ inputs.tag }}
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm site
+      # A deployment replaces the whole site, and the files of earlier releases have to stay.
+      - run: |
+          mkdir earlier
+          # On lines of their own, so that a request that fails stops the job. Otherwise old addresses would vanish without a word.
+          tags=$(gh release list --limit 200 --json tagName --jq '.[].tagName')
+          for tag in $tags; do
+            files=$(gh release view "$tag" --json assets --jq '.assets[].name')
+            case "$files" in
+              *grooveframe-standalone-*) gh release download "$tag" --pattern 'grooveframe-standalone-*.zip' --dir earlier ;;
+              *) echo "$tag has none" ;;
+            esac
+          done
+          node tools/earlier.ts earlier
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: apps/site/dist
+  # Only this job may publish, and it runs nothing that was installed.
+  site:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,28 @@
+---
+/** A record in a static page. The picture inside shows before the script has loaded, and without JavaScript. */
+import type { GrooveframeInput } from '@grooveframe/core';
+
+interface Props {
+  config: GrooveframeInput;
+  alt: string;
+  /** Picture to show first, usually the front cover. */
+  poster: string;
+}
+const { config, alt, poster } = Astro.props;
+// "<" could end the script element early.
+const json = JSON.stringify(config).replaceAll('<', '\\u003c');
+---
+
+<groove-frame alt={alt}>
+  <script is:inline type="application/json" set:html={json} />
+  <img src={poster} alt={alt} width="600" height="600" loading="lazy" />
+</groove-frame>
+
+<script>
+  import '@grooveframe/viewer/auto';
+</script>
+
+<style>
+  groove-frame { aspect-ratio: 1; display: block; }
+  img { height: 100%; object-fit: contain; width: 100%; }
+</style>

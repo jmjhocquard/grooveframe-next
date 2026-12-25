@@ -1,0 +1,20 @@
+{
+  "name": "site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.ts"
+  },
+  "devDependencies": {
+    "@fontsource-variable/schibsted-grotesk": "^5.3.1",
+    "@grooveframe/core": "workspace:*",
+    "@grooveframe/export": "workspace:*",
+    "@grooveframe/presets": "workspace:*",
+    "@grooveframe/react": "workspace:*",
+    "@grooveframe/renderer": "workspace:*",
+    "@grooveframe/viewer": "workspace:*",
+    "marked": "18.4.4",
+    "react": "^19.3.1",
+    "shiki": "4.8.2"
+  }
+}

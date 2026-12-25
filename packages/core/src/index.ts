@@ -1,0 +1,37 @@
+export {
+  ANIMATION_NAMES,
+  type AnimationConfig,
+  type AnimationName,
+  type AnimationOptions,
+  animationFits,
+  animationLabel,
+  createAnimation,
+} from './animation.js';
+export {
+  ARTWORK_SLOTS,
+  type Artwork,
+  type ArtworkSlot,
+  artworkOf,
+  CAMERAS,
+  type ClipConfig,
+  CONFIG_VERSION,
+  compactConfig,
+  configJsonSchema,
+  FINISHES,
+  type GrooveframeConfig,
+  type GrooveframeInput,
+  LIGHTINGS,
+  PACKAGING_TYPES,
+  type ParsedConfig,
+  parseConfig,
+  RECORD_SLOTS,
+  type RecordConfig,
+  type RecordSlot,
+  type SoftboxConfig,
+  STICKER_MATERIALS,
+  STICKER_SHAPES,
+  type StickerConfig,
+  VINYL_PATTERNS,
+} from './config.js';
+export type { Issue } from './schema.js';
+export { basePose, CAMERA_PRESETS, type CameraPreset, type Pose, poseAt } from './stage.js';

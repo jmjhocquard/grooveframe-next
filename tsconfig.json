@@ -1,0 +1,13 @@
+{
+  "files": [],
+  "references": [
+    { "path": "packages/core" },
+    { "path": "packages/renderer" },
+    { "path": "packages/export" },
+    { "path": "packages/viewer" },
+    { "path": "packages/react" },
+    { "path": "packages/presets" },
+    { "path": "apps/studio" },
+    { "path": "prototypes" }
+  ]
+}

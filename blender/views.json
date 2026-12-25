@@ -1,0 +1,558 @@
+[
+  {
+    "name": "record-front",
+    "scene": "record",
+    "size": 800,
+    "yaw": 0,
+    "pitch": 0,
+    "fov": 20,
+    "camera": [0, 0, 1069.0366229979384],
+    "package": {
+      "width": 301.6,
+      "height": 301.6,
+      "depth": 1.96
+    },
+    "finish": "satin",
+    "printColor": "#1b1c20",
+    "sticker": null
+  },
+  {
+    "name": "record-yaw30",
+    "scene": "record",
+    "size": 800,
+    "yaw": 30,
+    "pitch": 0,
+    "fov": 20,
+    "camera": [-9.211083846261529, 0, 1069.0366229979384],
+    "package": {
+      "width": 301.6,
+      "height": 301.6,
+      "depth": 1.96
+    },
+    "finish": "satin",
+    "printColor": "#1b1c20",
+    "sticker": null
+  },
+  {
+    "name": "record-tilt",
+    "scene": "record",
+    "size": 800,
+    "yaw": 0,
+    "pitch": -35,
+    "fov": 20,
+    "camera": [0, -9.994611569069734, 1069.0366229979384],
+    "package": {
+      "width": 301.6,
+      "height": 301.6,
+      "depth": 1.96
+    },
+    "finish": "satin",
+    "printColor": "#1b1c20",
+    "sticker": null
+  },
+  {
+    "name": "record-near",
+    "scene": "record",
+    "size": 800,
+    "yaw": 0,
+    "pitch": -35,
+    "fov": 20,
+    "camera": [62, -54.99461156906973, 360.5479482741903],
+    "package": {
+      "width": 301.6,
+      "height": 301.6,
+      "depth": 1.96
+    },
+    "finish": "satin",
+    "printColor": "#1b1c20",
+    "sticker": null
+  },
+  {
+    "name": "groove-macro",
+    "scene": "grooves",
+    "size": 800,
+    "yaw": -14,
+    "pitch": 48,
+    "fov": 20,
+    "camera": [76.08670967165855, 36.35458360842904, 183.98041220557434],
+    "package": {
+      "width": 301.6,
+      "height": 301.6,
+      "depth": 1.96
+    },
+    "finish": "satin",
+    "printColor": "#1b1c20",
+    "sticker": null
+  },
+  {
+    "name": "groove-close",
+    "scene": "grooves",
+    "size": 800,
+    "yaw": -14,
+    "pitch": 48,
+    "fov": 20,
+    "camera": [76.08670967165855, 36.35458360842904, 94.65893536571288],
+    "package": {
+      "width": 301.6,
+      "height": 301.6,
+      "depth": 1.96
+    },
+    "finish": "satin",
+    "printColor": "#1b1c20",
+    "sticker": null
+  },
+  {
+    "name": "clear-tilt",
+    "scene": "clear",
+    "size": 800,
+    "yaw": 0,
+    "pitch": -35,
+    "fov": 20,
+    "camera": [0, -11.544066157427286, 1069.0366229979384],
+    "package": {
+      "width": 301.6,
+      "height": 301.6,
+      "depth": 1.96
+    },
+    "finish": "satin",
+    "printColor": "#1b1c20",
+    "sticker": null
+  },
+  {
+    "name": "clear-tilt.black",
+    "scene": "clear",
+    "size": 800,
+    "yaw": 0,
+    "pitch": -35,
+    "fov": 20,
+    "camera": [0, -11.544066157427286, 1069.0366229979384],
+    "package": {
+      "width": 301.6,
+      "height": 301.6,
+      "depth": 1.96
+    },
+    "finish": "satin",
+    "printColor": "#1b1c20",
+    "sticker": null
+  },
+  {
+    "name": "clear-tilt.plain",
+    "scene": "clear",
+    "size": 800,
+    "yaw": 0,
+    "pitch": -35,
+    "fov": 20,
+    "camera": [0, -11.544066157427286, 1069.0366229979384],
+    "package": {
+      "width": 301.6,
+      "height": 301.6,
+      "depth": 1.96
+    },
+    "finish": "satin",
+    "printColor": "#1b1c20",
+    "sticker": null
+  },
+  {
+    "name": "clear-yaw30.black",
+    "scene": "clear",
+    "size": 800,
+    "yaw": 30,
+    "pitch": 0,
+    "fov": 20,
+    "camera": [-10.474036452848253, 0, 1069.0366229979384],
+    "package": {
+      "width": 301.6,
+      "height": 301.6,
+      "depth": 1.96
+    },
+    "finish": "satin",
+    "printColor": "#1b1c20",
+    "sticker": null
+  },
+  {
+    "name": "clear-front",
+    "scene": "clear",
+    "size": 800,
+    "yaw": 0,
+    "pitch": 0,
+    "fov": 20,
+    "camera": [0, 0, 1069.0366229979384],
+    "package": {
+      "width": 301.6,
+      "height": 301.6,
+      "depth": 1.96
+    },
+    "finish": "satin",
+    "printColor": "#1b1c20",
+    "sticker": null
+  },
+  {
+    "name": "clear-front.black",
+    "scene": "clear",
+    "size": 800,
+    "yaw": 0,
+    "pitch": 0,
+    "fov": 20,
+    "camera": [0, 0, 1069.0366229979384],
+    "package": {
+      "width": 301.6,
+      "height": 301.6,
+      "depth": 1.96
+    },
+    "finish": "satin",
+    "printColor": "#1b1c20",
+    "sticker": null
+  },
+  {
+    "name": "clear-front.plain",
+    "scene": "clear",
+    "size": 800,
+    "yaw": 0,
+    "pitch": 0,
+    "fov": 20,
+    "camera": [0, 0, 1069.0366229979384],
+    "package": {
+      "width": 301.6,
+      "height": 301.6,
+      "depth": 1.96
+    },
+    "finish": "satin",
+    "printColor": "#1b1c20",
+    "sticker": null
+  },
+  {
+    "name": "board-matte-front",
+    "scene": "board",
+    "size": 800,
+    "yaw": 0,
+    "pitch": 0,
+    "fov": 20,
+    "camera": [0, 0, 1116.5336082372366],
+    "package": {
+      "width": 315,
+      "height": 312,
+      "depth": 3.46
+    },
+    "finish": "matte",
+    "printColor": "#ffffff",
+    "sticker": {
+      "name": "Sticker",
+      "src": "",
+      "shape": "circle",
+      "material": "paper",
+      "surface": "front",
+      "on": "board",
+      "x": 95,
+      "y": 95,
+      "width": 51,
+      "height": 51,
+      "radius": 2,
+      "rotation": 0,
+      "color": "#f2c230",
+      "text": "",
+      "textColor": "#16161a",
+      "border": 1.5,
+      "thickness": 0.1,
+      "lift": 0
+    }
+  },
+  {
+    "name": "board-matte-yaw35",
+    "scene": "board",
+    "size": 800,
+    "yaw": 35,
+    "pitch": 0,
+    "fov": 20,
+    "camera": [-9.743146985996527, 0, 1196.238243550743],
+    "package": {
+      "width": 315,
+      "height": 312,
+      "depth": 3.46
+    },
+    "finish": "matte",
+    "printColor": "#ffffff",
+    "sticker": {
+      "name": "Sticker",
+      "src": "",
+      "shape": "circle",
+      "material": "paper",
+      "surface": "front",
+      "on": "board",
+      "x": 95,
+      "y": 95,
+      "width": 51,
+      "height": 51,
+      "radius": 2,
+      "rotation": 0,
+      "color": "#f2c230",
+      "text": "",
+      "textColor": "#16161a",
+      "border": 1.5,
+      "thickness": 0.1,
+      "lift": 0
+    }
+  },
+  {
+    "name": "board-dark-yaw60",
+    "scene": "board",
+    "size": 800,
+    "yaw": 60,
+    "pitch": 0,
+    "fov": 20,
+    "camera": [-8.64640615297481, 0, 1242.2989559215023],
+    "package": {
+      "width": 315,
+      "height": 312,
+      "depth": 3.46
+    },
+    "finish": "matte",
+    "printColor": "#1b1c20",
+    "sticker": null
+  },
+  {
+    "name": "board-dark-yaw78",
+    "scene": "board",
+    "size": 800,
+    "yaw": 78,
+    "pitch": 0,
+    "fov": 20,
+    "camera": [-4.003946653450698, 0, 1259.9582019410277],
+    "package": {
+      "width": 315,
+      "height": 312,
+      "depth": 3.46
+    },
+    "finish": "matte",
+    "printColor": "#1b1c20",
+    "sticker": null
+  },
+  {
+    "name": "board-gloss-front",
+    "scene": "board",
+    "size": 800,
+    "yaw": 0,
+    "pitch": 0,
+    "fov": 20,
+    "camera": [0, 0, 1116.5336082372366],
+    "package": {
+      "width": 315,
+      "height": 312,
+      "depth": 3.46
+    },
+    "finish": "gloss",
+    "printColor": "#1b1c20",
+    "sticker": {
+      "name": "Sticker",
+      "src": "",
+      "shape": "circle",
+      "material": "paper",
+      "surface": "front",
+      "on": "board",
+      "x": 95,
+      "y": 95,
+      "width": 51,
+      "height": 51,
+      "radius": 2,
+      "rotation": 0,
+      "color": "#f2c230",
+      "text": "",
+      "textColor": "#16161a",
+      "border": 1.5,
+      "thickness": 0.1,
+      "lift": 0
+    }
+  },
+  {
+    "name": "board-gloss-yaw35",
+    "scene": "board",
+    "size": 800,
+    "yaw": 35,
+    "pitch": 0,
+    "fov": 20,
+    "camera": [-9.743146985996527, 0, 1196.238243550743],
+    "package": {
+      "width": 315,
+      "height": 312,
+      "depth": 3.46
+    },
+    "finish": "gloss",
+    "printColor": "#1b1c20",
+    "sticker": {
+      "name": "Sticker",
+      "src": "",
+      "shape": "circle",
+      "material": "paper",
+      "surface": "front",
+      "on": "board",
+      "x": 95,
+      "y": 95,
+      "width": 51,
+      "height": 51,
+      "radius": 2,
+      "rotation": 0,
+      "color": "#f2c230",
+      "text": "",
+      "textColor": "#16161a",
+      "border": 1.5,
+      "thickness": 0.1,
+      "lift": 0
+    }
+  },
+  {
+    "name": "sticker-close",
+    "scene": "board",
+    "size": 800,
+    "yaw": 0,
+    "pitch": 0,
+    "fov": 20,
+    "camera": [113, 113, 50.75152764714712],
+    "package": {
+      "width": 315,
+      "height": 312,
+      "depth": 3.46
+    },
+    "finish": "matte",
+    "printColor": "#ffffff",
+    "sticker": {
+      "name": "Sticker",
+      "src": "",
+      "shape": "circle",
+      "material": "paper",
+      "surface": "front",
+      "on": "board",
+      "x": 95,
+      "y": 95,
+      "width": 51,
+      "height": 51,
+      "radius": 2,
+      "rotation": 0,
+      "color": "#f2c230",
+      "text": "",
+      "textColor": "#16161a",
+      "border": 1.5,
+      "thickness": 0.1,
+      "lift": 0
+    }
+  },
+  {
+    "name": "sticker-low",
+    "scene": "board",
+    "size": 800,
+    "yaw": 0,
+    "pitch": 0,
+    "fov": 20,
+    "camera": [95, 69.5, 50.75152764714712],
+    "package": {
+      "width": 315,
+      "height": 312,
+      "depth": 3.46
+    },
+    "finish": "matte",
+    "printColor": "#ffffff",
+    "sticker": {
+      "name": "Sticker",
+      "src": "",
+      "shape": "circle",
+      "material": "paper",
+      "surface": "front",
+      "on": "board",
+      "x": 95,
+      "y": 95,
+      "width": 51,
+      "height": 51,
+      "radius": 2,
+      "rotation": 0,
+      "color": "#f2c230",
+      "text": "",
+      "textColor": "#16161a",
+      "border": 1.5,
+      "thickness": 0.1,
+      "lift": 0
+    }
+  },
+  {
+    "name": "film-front",
+    "scene": "film",
+    "size": 800,
+    "yaw": 0,
+    "pitch": 0,
+    "fov": 20,
+    "camera": [112, 110, 310.1482245103435],
+    "package": {
+      "width": 315,
+      "height": 312,
+      "depth": 3.46
+    },
+    "finish": "satin",
+    "printColor": "#1b1c20",
+    "sticker": null
+  },
+  {
+    "name": "film-yaw35",
+    "scene": "film",
+    "size": 800,
+    "yaw": 35,
+    "pitch": 0,
+    "fov": 20,
+    "camera": [82.25685301400347, 110, 290.6906625892301],
+    "package": {
+      "width": 315,
+      "height": 312,
+      "depth": 3.46
+    },
+    "finish": "satin",
+    "printColor": "#1b1c20",
+    "sticker": null
+  },
+  {
+    "name": "film-yaw-35",
+    "scene": "film",
+    "size": 800,
+    "yaw": -35,
+    "pitch": 0,
+    "fov": 20,
+    "camera": [101.74314698599653, 110, 383.7404643335426],
+    "package": {
+      "width": 315,
+      "height": 312,
+      "depth": 3.46
+    },
+    "finish": "satin",
+    "printColor": "#1b1c20",
+    "sticker": null
+  },
+  {
+    "name": "floor-left",
+    "scene": "floor",
+    "size": 800,
+    "yaw": 28,
+    "pitch": 14,
+    "fov": 20,
+    "camera": [-8.58535201312522, -4.796879421235071, 1199.8608072974562],
+    "package": {
+      "width": 315,
+      "height": 312,
+      "depth": 3.46
+    },
+    "finish": "matte",
+    "printColor": "#9c2f24",
+    "sticker": null
+  },
+  {
+    "name": "floor-close",
+    "scene": "floor",
+    "size": 800,
+    "yaw": 28,
+    "pitch": 14,
+    "fov": 20,
+    "camera": [-48.58535201312522, -144.79687942123508, 232.3899405827074],
+    "package": {
+      "width": 315,
+      "height": 312,
+      "depth": 3.46
+    },
+    "finish": "matte",
+    "printColor": "#9c2f24",
+    "sticker": null
+  }
+]

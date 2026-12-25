@@ -1,0 +1,38 @@
+{
+  "name": "@grooveframe/presets",
+  "version": "1.0.0",
+  "description": "Ready-made Grooveframe scenes with original demo artwork",
+  "keywords": [
+    "vinyl",
+    "record",
+    "album",
+    "mockup",
+    "3d",
+    "webgl"
+  ],
+  "homepage": "https://jmjhocquard.github.io/grooveframe-next/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jmjhocquard/grooveframe-next.git",
+    "directory": "packages/presets"
+  },
+  "bugs": "https://github.com/jmjhocquard/grooveframe-next/issues",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "grooveframe-source": "./src/index.ts",
+      "default": "./dist/index.js"
+    },
+    "./artwork/*": "./artwork/*"
+  },
+  "files": [
+    "dist",
+    "artwork"
+  ],
+  "dependencies": {
+    "@grooveframe/core": "workspace:*"
+  }
+}

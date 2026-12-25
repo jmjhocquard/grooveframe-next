@@ -1,0 +1,14 @@
+{
+  "name": "prototypes",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@grooveframe/core": "workspace:*",
+    "@grooveframe/export": "workspace:*",
+    "@grooveframe/presets": "workspace:*",
+    "@grooveframe/renderer": "workspace:*",
+    "@grooveframe/viewer": "workspace:*",
+    "@types/three": "0.188.0",
+    "three": "0.188.0"
+  }
+}

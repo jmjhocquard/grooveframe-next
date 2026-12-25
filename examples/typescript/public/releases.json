@@ -1,0 +1,16 @@
+[
+  {
+    "title": "Signal Garden",
+    "artist": "Ada Verhoeven Quartet",
+    "cover": { "url": "/artwork/signal/front.svg" },
+    "backCover": { "url": "/artwork/signal/back.svg" },
+    "label": { "url": "/artwork/signal/label-a.svg" },
+    "pressing": { "colors": ["#c93a22", "#efe3c8"], "pattern": "splatter" }
+  },
+  {
+    "title": "Ninety Minutes of Shade",
+    "artist": "Low Tide Orchestra",
+    "cover": { "url": "/artwork/shade/front.svg" },
+    "sealed": true
+  }
+]

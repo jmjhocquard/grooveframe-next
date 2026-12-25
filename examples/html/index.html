@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Grooveframe on a plain page</title>
+    <!-- Copy the folder "standalone" of @grooveframe/viewer to your site. Nothing else is needed. -->
+    <script type="module" src="./grooveframe/grooveframe.js"></script>
+    <style>
+      body { font: 1rem/1.5 system-ui, sans-serif; margin: 2rem auto; max-width: 60rem; padding: 0 1rem; }
+      .pair { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+      groove-frame { aspect-ratio: 1; display: block; }
+    </style>
+  </head>
+  <body>
+    <h1>Two records without a build step</h1>
+    <div class="pair">
+      <!-- Attributes are enough for a cover, a label and a colour. The image inside shows until the record is ready. -->
+      <groove-frame
+        alt="Signal Garden by the Ada Verhoeven Quartet, on red vinyl"
+        front="./artwork/signal/front.svg"
+        back="./artwork/signal/back.svg"
+        label="./artwork/signal/label-a.svg"
+        vinyl="#c93a22"
+        camera="record-out"
+        background="#e8e4da"
+      >
+        <img src="./artwork/signal/front.svg" alt="Signal Garden, front cover" width="600" height="600" />
+      </groove-frame>
+      <!-- Everything else is configuration, here written inside the element. A file works too: src="record.json". -->
+      <groove-frame alt="Ninety Minutes of Shade, sealed in film">
+        <script type="application/json">
+          {
+            "packaging": { "finish": "satin" },
+            "artwork": { "front": { "src": "./artwork/shade/front.svg" }, "back": { "src": "./artwork/shade/back.svg" } },
+            "film": { "enabled": true },
+            "background": { "color": "#b9b6b0" }
+          }
+        </script>
+      </groove-frame>
+    </div>
+  </body>
+</html>

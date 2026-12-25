@@ -1,0 +1,47 @@
+body {
+  color: #1c1b19;
+  font:
+    1rem / 1.5 system-ui,
+    sans-serif;
+  margin: 0 auto;
+  max-width: 72rem;
+  padding: 1.5rem;
+}
+groove-frame {
+  aspect-ratio: 1;
+  display: block;
+  width: 100%;
+}
+fieldset {
+  border: 0;
+  margin: 0 0 1rem;
+  padding: 0;
+}
+fieldset label {
+  display: block;
+}
+.product {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+}
+.shelf {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  list-style: none;
+  padding: 0;
+}
+.album {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: 3fr 2fr;
+}
+.album section {
+  min-height: 80vh;
+}
+.pinned {
+  align-self: start;
+  position: sticky;
+  top: 1rem;
+}

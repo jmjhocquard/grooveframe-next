@@ -1,0 +1,56 @@
+{
+  "name": "@grooveframe/viewer",
+  "version": "1.0.0",
+  "description": "The <groove-frame> element: a configured vinyl record and its packaging on any web page",
+  "keywords": [
+    "vinyl",
+    "record",
+    "album",
+    "mockup",
+    "3d",
+    "webgl",
+    "web-component"
+  ],
+  "homepage": "https://jmjhocquard.github.io/grooveframe-next/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jmjhocquard/grooveframe-next.git",
+    "directory": "packages/viewer"
+  },
+  "bugs": "https://github.com/jmjhocquard/grooveframe-next/issues",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "./dist/auto.js",
+    "./src/auto.ts"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "grooveframe-source": "./src/index.ts",
+      "default": "./dist/index.js"
+    },
+    "./auto": {
+      "types": "./dist/auto.d.ts",
+      "grooveframe-source": "./src/auto.ts",
+      "default": "./dist/auto.js"
+    },
+    "./embed": {
+      "types": "./dist/embed.d.ts",
+      "grooveframe-source": "./src/embed.ts",
+      "default": "./dist/embed.js"
+    },
+    "./standalone/*": "./standalone/*"
+  },
+  "files": [
+    "dist",
+    "standalone"
+  ],
+  "dependencies": {
+    "@grooveframe/core": "workspace:*",
+    "@grooveframe/renderer": "workspace:*"
+  },
+  "scripts": {
+    "build:standalone": "vite build"
+  }
+}

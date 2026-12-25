@@ -1,0 +1,54 @@
+---
+/** A designer's portfolio: static pages with sleeves that can be turned. */
+import Record from '../components/Record.astro';
+
+const works = [
+  {
+    title: 'Ninety Minutes of Shade',
+    client: 'Low Tide Orchestra',
+    cover: '/artwork/shade/front.svg',
+    config: {
+      artwork: { front: { src: '/artwork/shade/front.svg' }, back: { src: '/artwork/shade/back.svg' } },
+      film: { enabled: true },
+    },
+  },
+  {
+    title: 'Signal Garden',
+    client: 'Ada Verhoeven Quartet',
+    cover: '/artwork/signal/front.svg',
+    config: {
+      artwork: {
+        front: { src: '/artwork/signal/front.svg' },
+        labelA: { src: '/artwork/signal/label-a.svg' },
+      },
+      camera: { preset: 'record-out' as const },
+      records: [{ colors: [{ color: '#c93a22' }] }],
+    },
+  },
+];
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sleeve design</title>
+  </head>
+  <body>
+    <h1>Sleeve design</h1>
+    <div class="works">
+      {works.map(({ title, client, cover, config }) => (
+        <article>
+          <Record config={config} alt={`${client}: ${title}`} poster={cover} />
+          <h2>{title}</h2>
+          <p>{client}</p>
+        </article>
+      ))}
+    </div>
+  </body>
+</html>
+
+<style>
+  body { font: 1rem/1.5 system-ui, sans-serif; margin: 0 auto; max-width: 64rem; padding: 1.5rem; }
+  .works { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); }
+</style>

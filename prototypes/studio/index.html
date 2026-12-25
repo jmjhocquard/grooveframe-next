@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Studio mock-ups</title>
+<!-- Static mock-ups of the studio, ?v=a, b or c. All show the same record, the same station and the same values. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600&family=DM+Mono&family=Schibsted+Grotesk:wght@400;500;600&family=Archivo:wdth,wght@75..125,400..700&display=swap">
+<style>
+/* biome-ignore-all lint/style/noDescendingSpecificity: three sketches share one sheet */
+*{box-sizing:border-box;min-width:0;margin:0}
+html,body{height:100%}
+body{background:#d9cfba;overflow:hidden;font-size:14px;line-height:1.35}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left}
+.stage{position:absolute;inset:0;background:#d9cfba}
+.stage img{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;mask:linear-gradient(90deg,#0000,#000 14% 86%,#0000),linear-gradient(#000 80%,#0000);mask-composite:intersect}
+.disc{border-radius:50%;display:block;aspect-ratio:1;position:relative}
+.disc::after{content:"";position:absolute;inset:36%;border-radius:50%;background:#e5a32c;box-shadow:0 0 0 1px #0002}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;display:block}
+.v{display:none}
+/* A: job ticket */
+.a .va,.b .vb,.c .vc{display:block}
+.va{font-family:"Bricolage Grotesque",sans-serif;color:#1a1a18}
+.va .stage{right:440px}
+.va .rail{position:absolute;right:352px;top:0;bottom:0;width:88px;background:#e9e6da;border-left:1px solid #cfcabd;padding-top:64px}
+.va .rail button{display:grid;justify-items:center;gap:4px;width:100%;height:62px;align-content:center;font-size:12px}
+.va .rail .on{background:#f3f1ea;color:#c8321c;font-weight:600}
+.va .ticket{position:absolute;right:0;top:0;bottom:0;width:352px;background:#f3f1ea;padding:0 20px;overflow:hidden}
+.va .head{display:flex;justify-content:space-between;align-items:center;height:64px;border-bottom:2px solid #1a1a18}
+.va .head b{font-size:22px;font-weight:600}
+.va .row{display:flex;justify-content:space-between;align-items:center;min-height:44px;border-bottom:1px solid #cfcabd;gap:12px}
+.va .val{font-family:"DM Mono",monospace;font-size:13px}
+.va .track{flex:1;height:1px;background:#1a1a18;position:relative;margin:0 6px}
+.va .track i{position:absolute;top:-7px;width:3px;height:15px;background:#c8321c}
+.va .sw{width:26px;height:26px;border-radius:50%;border:1px solid #1a1a1840}
+.va .sec{font-weight:600;padding:18px 0 6px;border-bottom:1px solid #1a1a18}
+.va .bar{position:absolute;left:20px;top:16px;display:flex;gap:20px;align-items:center}
+.va .bar b{font-size:17px}
+.va .out{background:#1a1a18;color:#f3f1ea;padding:9px 16px}
+/* B: the parts, laid flat */
+.vb{font-family:"Schibsted Grotesk",sans-serif;color:#ececea}
+.vb .stage{left:560px}
+.vb .side{position:absolute;left:0;top:0;bottom:0;width:560px;background:#262728;display:grid;grid-template-columns:264px 1fr}
+.vb .tray{padding:18px 20px;border-right:1px solid #3a3b3d;overflow:hidden}
+.vb .title{font-size:17px;font-weight:600;display:flex;justify-content:space-between;align-items:center;height:32px;margin-bottom:20px}
+.vb .cap{display:flex;justify-content:space-between;color:#a9aaab;font-size:13px;margin:6px 0 16px}
+.vb .flat{display:grid;grid-template-columns:1fr 4px 1fr;gap:2px}
+.vb .flat img,.vb .inner{width:100%;aspect-ratio:1;display:block;object-fit:cover}
+.vb .pair{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.vb .inner{background:#f1eee7;border-radius:2px;position:relative}
+.vb .inner::after{content:"";position:absolute;inset:34%;border-radius:50%;background:#262728}
+.vb .sel{outline:2px solid #fff;outline-offset:4px;border-radius:3px}
+.vb .film{height:52px;border-radius:2px;background:linear-gradient(105deg,#fff2 0 12%,#fff6 14% 17%,#fff1 20% 60%,#fff5 63% 65%,#fff1 68%);border:1px dashed #77797b}
+.vb .add{height:52px;border:1px dashed #77797b;border-radius:2px;display:grid;place-items:center;color:#c9cacb}
+.vb .around{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #3a3b3d;margin:4px -20px 0;padding:8px 10px 0}
+.vb .around button{display:grid;justify-items:center;gap:5px;font-size:13px;color:#c9cacb;height:56px;align-content:center}
+.vb .panel{padding:18px 22px;background:#2d2e30}
+.vb h2{font-size:22px;font-weight:600;height:32px;margin-bottom:18px}
+.vb .pats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 10px;font-size:12px;text-align:center;color:#c9cacb;margin-bottom:20px}
+.vb .pats .on{color:#fff;font-weight:600}.vb .pats .on .disc{outline:2px solid #fff;outline-offset:2px}
+.vb .pats .disc{margin-bottom:6px}
+.vb .f{display:grid;grid-template-columns:86px 1fr 46px;align-items:center;height:36px;gap:10px}
+.vb .f span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.vb .tr{height:4px;border-radius:2px;background:#4b4d50;position:relative}.vb .tr i{position:absolute;inset:0 auto 0 0;background:#ececea;border-radius:2px}
+.vb .tr i::after{content:"";position:absolute;right:-7px;top:-5px;width:14px;height:14px;border-radius:50%;background:#fff}
+.vb .col{display:grid;grid-template-columns:30px 76px 1fr 40px;gap:10px;align-items:center;height:42px}
+.vb .col .s{width:30px;height:30px;border-radius:4px}
+.vb h3{font-size:14px;font-weight:600;margin:16px 0 6px;display:flex;justify-content:space-between}
+.vb h3 span{font-weight:400;color:#c9cacb}
+.vb .seg{display:grid;grid-template-columns:1fr 1fr;background:#1f2021;border-radius:6px;padding:3px}.vb .seg button{text-align:center;height:30px}.vb .seg .on{background:#4b4d50;border-radius:4px}
+.vb .top{position:absolute;right:20px;top:16px;display:flex;gap:8px;color:#26251f;align-items:center}
+.vb .top button{height:36px;min-width:36px;display:grid;place-items:center}.vb .top .go{background:#262728;color:#fff;border-radius:6px;padding:0 16px}
+/* C: console */
+.vc{font-family:Archivo,sans-serif;color:#000}
+.vc .stage{bottom:318px}
+.vc .con{position:absolute;left:0;right:0;bottom:0;height:318px;background:#fff;display:grid;grid-template-rows:52px 1fr}
+.vc nav{display:flex;border-bottom:1px solid #000;padding:0 20px;align-items:stretch}
+.vc nav button{padding:0 18px;font-stretch:112%;font-weight:500;font-size:15px}
+.vc nav .on{background:#000;color:#fff}
+.vc nav .end{margin-left:auto;display:flex;align-items:center;gap:18px}
+.vc nav .end .go{background:#000;color:#fff;height:100%}
+.vc .desk{display:grid;grid-template-columns:300px 1fr 330px}
+.vc .desk>div{padding:16px 20px;border-right:1px solid #000}.vc .desk>div:last-child{border:0}
+.vc h3{font-size:14px;font-weight:600;margin-bottom:12px}
+.vc .pats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center;font-size:12.5px}
+.vc .pats .disc{margin-bottom:5px}.vc .pats .on{font-weight:700}.vc .pats .on .disc{outline:3px solid #000;outline-offset:2px}
+.vc .desk>.chs{display:grid;grid-template-columns:repeat(4,1fr);padding:0}
+.vc .ch{padding:16px;border-right:1px solid #0003;display:grid;grid-template-rows:auto 1fr auto;position:relative}
+.vc .ch:last-child{border:0}
+.vc .ch b{font-weight:600;position:relative}.vc .ch .fill{position:absolute;inset:auto 0 0 0}
+.vc .ch p{position:relative;font-variant-numeric:tabular-nums}
+.vc .sc{margin-bottom:22px}.vc .sc div{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
+.vc .ticks{height:18px;margin-top:6px;background:repeating-linear-gradient(90deg,#000 0 1px,#0000 1px 10%) 0 100%/100.3% 8px no-repeat;border-bottom:1px solid #000;position:relative}
+.vc .ticks i{position:absolute;top:-2px;bottom:-4px;width:4px;background:#000}
+.vc .name{position:absolute;left:20px;top:18px;font-weight:600;font-size:17px;font-stretch:112%}
+.m{display:none}
+@media(max-width:600px){
+ .va .stage{inset:0 0 50% 0}.va .ticket{left:0;width:auto;top:50%;bottom:66px;border-top:1px solid #1a1a18}.va .rail{left:0;right:0;top:auto;width:auto;height:66px;padding:0;display:flex;border:0;border-top:1px solid #cfcabd;overflow:hidden}.va .rail button{width:76px;flex:none;height:66px}
+ .va .bar .hide,.vb .hide,.vc .hide{display:none}
+ .vb .stage{inset:0 0 56% 0}.vb .side{width:auto;right:0;top:44%;grid-template-columns:1fr;grid-template-rows:86px 1fr}
+ .vb .tray{padding:10px 12px;border:0;border-bottom:1px solid #3a3b3d;display:flex;gap:12px;align-items:center;overflow:hidden}.vb .tray>.title,.vb .cap,.vb .around{display:none}.vb .tray>*{flex:none}.vb .flat{width:118px}.vb .pair{width:122px}.vb .film,.vb .add{width:58px;height:58px}.vb .film{display:block}
+ .vb .panel{padding:14px 16px}.vb h2{margin-bottom:12px}
+ .vb .pats{grid-template-columns:repeat(7,1fr);gap:6px;font-size:0}
+ .vc .stage{bottom:52%}.vc .con{height:52%}.vc nav{padding:0;overflow:hidden}.vc nav .end{display:none}.vc nav button{padding:0 14px;flex:none}
+ .vc .desk{grid-template-columns:1fr;grid-template-rows:auto 1fr}.vc .desk>div{border:0;border-bottom:1px solid #000}.vc .desk>div:last-child{display:none}
+ .vc .pats{grid-template-columns:repeat(7,1fr);font-size:0;gap:8px}.vc .ch{padding:10px}
+}
+</style>
+</head>
+<body>
+<div class="v va"><div class="stage"><img class="pic" alt=""></div>
+ <div class="bar"><b>Signal Garden</b><span class="hide">Undo</span><span class="hide">Redo</span></div>
+ <div class="rail" data-stations></div>
+ <div class="ticket"><div class="head"><b>Record</b><button type="button" class="out">Export</button></div>
+  <div class="row"><span>Pattern</span><span class="val">Splatter</span></div>
+  <div class="row"><span>Size</span><span class="track"><i style="left:26%"></i></span><span class="val">1.00 ×</span></div>
+  <div class="row"><span>Amount</span><span class="track"><i style="left:55%"></i></span><span class="val">55 %</span></div>
+  <div class="sec">Colours and pigment</div><div data-colors="a"></div>
+  <div class="sec">Pressing</div>
+  <div class="row"><span>Weight</span><span class="val">Standard</span></div>
+  <div class="row"><span>Tracks on a side</span><span class="val">6, from seed</span></div>
+  <div class="row"><span>Label paper</span><span class="val">Side A artwork</span></div></div></div>
+<div class="v vb"><div class="stage"><img class="pic" alt=""></div>
+ <div class="top"><button type="button" aria-label="Undo"><svg aria-hidden="true" class="i" viewBox="0 0 20 20"><path d="M7 4 3 8l4 4M3 8h9a5 5 0 0 1 0 9H9"/></svg></button><button type="button" class="hide" aria-label="Redo"><svg aria-hidden="true" class="i" viewBox="0 0 20 20"><path d="m13 4 4 4-4 4m4-4H8a5 5 0 0 0 0 9h3"/></svg></button><button type="button" class="go">Export</button></div>
+ <div class="side"><div class="tray"><div class="title">Signal Garden</div>
+   <div class="flat"><img src="../../packages/presets/artwork/signal/back.svg" alt=""><img src="../../packages/presets/artwork/signal/spine.svg" alt="" style="aspect-ratio:auto;height:100%"><img src="../../packages/presets/artwork/signal/front.svg" alt=""></div><div class="cap"><span>Sleeve</span><span>Gloss</span></div>
+   <div class="pair"><div class="inner"></div><div class="sel"><div class="disc big"></div></div></div><div class="cap"><span>Inner sleeve</span><span style="color:#fff">Record</span></div>
+   <div class="pair"><div class="film"></div><div class="add">Add sticker</div></div><div class="cap"><span>Film, off</span><span>Stickers</span></div>
+   <div class="around" data-around></div></div>
+  <div class="panel"><h2>Record</h2><div class="pats" data-pats></div>
+   <div class="f"><span>Size</span><div class="tr"><i style="width:26%"></i></div><span>1.00</span></div>
+   <div class="f"><span>Amount</span><div class="tr"><i style="width:55%"></i></div><span>55 %</span></div>
+   <h3>Colours <span class="hide">Pigment</span></h3><div data-colors="b"></div>
+   <h3>Weight</h3><div class="seg"><button type="button" class="on">Standard</button><button type="button">180 g</button></div>
+   <div class="f" style="margin-top:12px"><span>Tracks</span><span></span><span>6</span></div></div></div></div>
+<div class="v vc"><div class="stage"><img class="pic" alt=""></div><div class="name">Signal Garden</div>
+ <div class="con"><nav data-nav></nav><div class="desk"><div><h3>Pattern</h3><div class="pats" data-pats></div></div><div class="chs" data-colors="c"></div>
+  <div><div class="sc"><div><b>Size</b><span>1.00</span></div><div class="ticks"><i style="left:26%"></i></div></div><div class="sc"><div><b>Amount</b><span>55 %</span></div><div class="ticks"><i style="left:55%"></i></div></div>
+  <div class="sc" style="margin:0"><div style="line-height:30px"><b>Weight</b><span>Standard</span></div><div style="line-height:30px"><b>Tracks</b><span>6, from seed</span></div></div></div></div></div></div>
+<script>
+const v=new URLSearchParams(location.search).get('v')||'a';document.body.className=v;
+const phone=innerWidth<=600;for(const i of document.querySelectorAll('.pic'))i.src=`../../captures/studio-1/${phone?'tall':'wide'}.png`;
+const P={sleeve:'M3 3h14v14H3zM14 3v14',print:'M3 15 8 9l4 5 2-2 3 3M3 3h14v14H3z',record:'M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14m0 5a2 2 0 1 0 0 4 2 2 0 0 0 0-4',film:'M3 3h14v14H3zM5 9l4-4M5 14l9-9',stickers:'M10 3a7 7 0 1 0 7 7h-7z',light:'M4 4h12l-2 6H6zM10 10v7',view:'M3 6h4l1-2h4l1 2h4v10H3zM10 8a3 3 0 1 0 0 6 3 3 0 0 0 0-6',motion:'M3 5h9M6 10h11M3 15h7',output:'M10 3v9m-4-4 4 4 4-4M4 16h12'};
+const S=Object.keys(P),cap=s=>s[0].toUpperCase()+s.slice(1),ic=s=>`<svg aria-hidden="true" class="i" viewBox="0 0 20 20"><path d="${P[s]}"/></svg>`;
+document.querySelector('[data-stations]').innerHTML=S.map(s=>`<button type="button" class="${s==='record'?'on':''}">${ic(s)}${cap(s)}</button>`).join('');
+document.querySelector('[data-around]').innerHTML=['light','view','motion','output'].map(s=>`<button type="button">${ic(s)}${cap(s)}</button>`).join('');
+document.querySelector('[data-nav]').innerHTML=`${S.slice(0,8).map(s=>`<button type="button" class="${s==='record'?'on':''}">${cap(s)}</button>`).join('')}<div class="end"><span>Undo</span><span>Redo</span><button type="button" class="go">Export</button></div>`;
+const C=[['Base','#efe3c8',100],['Second','#c93a22',100],['Third','#182541',100],['Fourth','#e5a32c',70]];
+const [a,b,c,d]=C.map(x=>x[1]);
+const blot=[...Array(26)].map((_,i)=>{const g=i*2.4,r=14+((i*37)%32);return `radial-gradient(circle at ${50+r*Math.cos(g)}% ${50+r*Math.sin(g)}%,${[b,c,d][i%3]} 0 ${2+i%4}%,#0000 ${2.6+i%4}%)`}).join(',');
+const D={Solid:c,Marble:`conic-gradient(${c},${a} 8%,${c} 15%,${a} 27%,${c} 33%,${a} 48%,${c} 55%,${a} 66%,${c} 80%,${a} 90%,${c})`,Splatter:`${blot},${a}`,Swirl:`conic-gradient(from 40deg,${b},${a} 30%,${b} 55%,${a} 80%,${b})`,Segments:`conic-gradient(${b} 25%,${a} 0 50%,${c} 0 75%,${d} 0)`,Core:`radial-gradient(${d} 48%,${b} 50%)`,Picture:`center/cover url(../../packages/presets/artwork/signal/disc.svg)`};
+for(const e of document.querySelectorAll('[data-pats]'))e.innerHTML=Object.entries(D).map(([n,g])=>`<button type="button" class="${n==='Splatter'?'on':''}" style="text-align:center"><span class="disc" style="background:${g}"></span>${n}</button>`).join('');
+document.querySelector('.big').style.background=D.Splatter;
+const T={a:([n,h,p])=>`<div class="row"><span class="sw" style="background:${h}"></span><span class="val">${h}</span><span class="track"><i style="left:${p-2}%"></i></span><span class="val">${p} %</span></div>`,
+b:([n,h,p])=>`<div class="col"><span class="s" style="background:${h}"></span><span>${h}</span><div class="tr"><i style="width:${p}%"></i></div><span style="text-align:right">${p}</span></div>`,
+c:([n,h,p],i)=>`<div class="ch" style="color:${i===1||i===2?'#fff':'#000'}"><span class="fill" style="background:${h};height:${p}%"></span><b>${n}</b><span></span><p>${h}<br>Pigment ${p} %</p></div>`};
+for(const e of document.querySelectorAll('[data-colors]'))e.innerHTML=C.map(T[e.dataset.colors]).join('');
+</script>
+</body></html>

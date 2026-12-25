@@ -1,0 +1,23 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "grooveframe/record",
+  "title": "Vinyl record",
+  "category": "media",
+  "icon": "album",
+  "description": "A record and its sleeve that visitors can turn.",
+  "textdomain": "grooveframe",
+  "attributes": {
+    "front": { "type": "string", "default": "" },
+    "back": { "type": "string", "default": "" },
+    "label": { "type": "string", "default": "" },
+    "vinyl": { "type": "string", "default": "" },
+    "packaging": { "type": "string", "default": "sleeve" },
+    "camera": { "type": "string", "default": "three-quarter" },
+    "film": { "type": "boolean", "default": false },
+    "alt": { "type": "string", "default": "" }
+  },
+  "supports": { "html": false, "align": ["wide", "full"], "spacing": { "margin": true } },
+  "editorScript": "file:./editor.js",
+  "render": "file:./render.php"
+}

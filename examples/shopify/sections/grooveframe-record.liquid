@@ -1,0 +1,71 @@
+{%- comment -%}
+  A record in 3D on the product page. Needs the files from "standalone" of @grooveframe/viewer in the theme's assets folder.
+
+  The front cover is the product's first image and the back its second, unless these metafields say otherwise:
+    grooveframe.back   (file, image)
+    grooveframe.label  (file, image)
+    grooveframe.vinyl  (single line text: one or more colours, such as #c93a22 #efe3c8)
+    grooveframe.sealed (true or false)
+{%- endcomment -%}
+{%- liquid
+  assign record = product.metafields.grooveframe
+  assign front = product.featured_image
+  assign back = record.back.value | default: product.images[1]
+  assign label = record.label.value
+  assign vinyl = record.vinyl.value | default: section.settings.vinyl | split: ' '
+-%}
+{%- if front -%}
+  <div class="page-width">
+    <groove-frame alt="{{ product.title | escape }}" style="display: block; aspect-ratio: 1">
+      <script type="application/json">
+        {
+          "artwork": {
+            "front": { "src": {{ front | image_url: width: 2048 | json }} }
+            {%- if back %}, "back": { "src": {{ back | image_url: width: 2048 | json }} }{% endif -%}
+            {%- if label %}, "labelA": { "src": {{ label | image_url: width: 1024 | json }} }{% endif %}
+          },
+          "records": [
+            {
+              "pattern": {% if vinyl.size > 1 %}"splatter"{% else %}"solid"{% endif %},
+              "colors": [{% for color in vinyl %}{ "color": {{ color | json }} }{% unless forloop.last %}, {% endunless %}{% endfor %}]
+            }
+          ],
+          "film": { "enabled": {{ record.sealed.value | default: false | json }} },
+          "camera": { "preset": {{ section.settings.camera | json }} },
+          "background": { "transparent": true }
+        }
+      </script>
+      {{ front | image_url: width: 1000 | image_tag: loading: 'lazy', widths: '400, 700, 1000' }}
+    </groove-frame>
+  </div>
+  <script type="module" src="{{ 'grooveframe.js' | asset_url }}"></script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Vinyl record",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "color",
+      "id": "vinyl",
+      "label": "Vinyl colour",
+      "info": "Used when the product has none of its own.",
+      "default": "#141414"
+    },
+    {
+      "type": "select",
+      "id": "camera",
+      "label": "View",
+      "options": [
+        { "value": "three-quarter", "label": "At an angle" },
+        { "value": "front", "label": "Front" },
+        { "value": "record-out", "label": "Record beside its sleeve" }
+      ],
+      "default": "record-out"
+    }
+  ],
+  "presets": [{ "name": "Vinyl record" }],
+  "enabled_on": { "templates": ["product"] }
+}
+{% endschema %}
