@@ -42,7 +42,15 @@ export default defineConfig({
         },
       },
     },
-    { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
+    {
+      name: 'firefox',
+      use: {
+        ...devices['Desktop Firefox'],
+        // At its start it gives the graphics a few seconds to answer. On a slow machine that is too short, and it then
+        // refuses WebGL until it is closed.
+        launchOptions: { firefoxUserPrefs: { 'webgl.force-enabled': true } },
+      },
+    },
     {
       name: 'webkit',
       use: {
