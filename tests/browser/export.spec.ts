@@ -8,7 +8,7 @@ declare global {
 
 const open = async (page: Page) => {
   await page.goto('/');
-  await page.locator('html[data-loaded]').waitFor({ timeout: 15_000 });
+  await page.locator('html[data-loaded]').waitFor();
   await page.evaluate(async () => {
     const element = viewer.mount(
       document.body,
@@ -55,6 +55,8 @@ for (const wanted of ['webm', 'mp4'] as const)
         onProgress: (share) => shares.push(share),
       });
       const video = document.createElement('video');
+      // WebKit paints a video only while it is on the page.
+      document.body.append(video);
       video.muted = true;
       video.src = URL.createObjectURL(blob);
       const loaded = await new Promise<boolean>((done) => {
@@ -76,7 +78,15 @@ for (const wanted of ['webm', 'mp4'] as const)
         const options = { width: 160, height: 160, samples: 2, time: index / 8 };
         stills.push(read(await createImageBitmap(await element.toBlob(options))));
         // A video shows nothing until it has painted a frame, so seek into the middle of one and wait.
-        const painted = new Promise((done) => video.requestVideoFrameCallback(done));
+        // The frame before may still be on its way, so ask which moment the painted one belongs to.
+        const painted = new Promise<void>((done) => {
+          const look = (_: number, { mediaTime }: VideoFrameCallbackMetadata) => {
+            // Its start, or in WebKit the place that was asked for.
+            if (mediaTime > index / 8 - 0.01 && mediaTime < (index + 1) / 8 - 0.01) done();
+            else video.requestVideoFrameCallback(look);
+          };
+          video.requestVideoFrameCallback(look);
+        });
         video.currentTime = (index + 0.5) / 8;
         await painted;
         frames.push(read(video));
@@ -122,6 +132,8 @@ test('writes a see-through film of a see-through scene', async ({ page, browserN
       // Track setting AlphaMode with the value 1. Whether a browser also shows it is another matter.
       const marked = new TextDecoder('latin1').decode(await blob.arrayBuffer()).includes('\x53\xc0\x81\x01');
       const video = document.createElement('video');
+      // WebKit paints a video only while it is on the page.
+      document.body.append(video);
       video.muted = true;
       video.src = URL.createObjectURL(blob);
       const painted = new Promise((done) => video.requestVideoFrameCallback(done));

@@ -3,13 +3,16 @@ import { defineConfig, devices } from '@playwright/test';
 const port = Number(process.env['TEST_PORT'] ?? 4395);
 const studio = Number(process.env['STUDIO_PORT'] ?? 4394);
 
+// The machines that check a change on GitHub have few and slow cores. They get more time for the same tests.
+const patience = process.env['CI'] ? 3 : 1;
+
 /** Browser tests. Headless browsers draw in software here, so pictures are small and time limits generous. */
 export default defineConfig({
   testDir: 'tests/browser',
   outputDir: 'test-results',
-  timeout: 60_000,
+  timeout: 60_000 * patience,
   fullyParallel: true,
-  expect: { timeout: 20_000 },
+  expect: { timeout: 20_000 * patience },
   workers: Number(process.env['TEST_WORKERS'] ?? 3),
   forbidOnly: !!process.env['CI'],
   retries: 0,
@@ -32,7 +35,11 @@ export default defineConfig({
       name: 'chromium',
       use: {
         ...devices['Desktop Chrome'],
-        launchOptions: { args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] },
+        launchOptions: {
+          args: (
+            process.env['CHROMIUM_DRAWS_WITH'] ?? '--use-angle=swiftshader --enable-unsafe-swiftshader'
+          ).split(' '),
+        },
       },
     },
     { name: 'firefox', use: { ...devices['Desktop Firefox'] } },

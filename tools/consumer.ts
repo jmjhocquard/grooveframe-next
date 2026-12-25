@@ -21,7 +21,7 @@ import {
 } from 'node:fs';
 import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
-import { tmpdir } from 'node:os';
+import { availableParallelism, tmpdir } from 'node:os';
 import { extname, join, resolve } from 'node:path';
 import { promisify } from 'node:util';
 import { chromium } from '@playwright/test';
@@ -135,7 +135,11 @@ await Promise.all(
 );
 console.log(`installed after ${clock()}`);
 
-const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+const browser = await chromium.launch({
+  args: (process.env['CHROMIUM_DRAWS_WITH'] ?? '--use-angle=swiftshader --enable-unsafe-swiftshader').split(
+    ' ',
+  ),
+});
 for (const name of examples.filter((each) => ready.has(each))) {
   const folder = join(work, name);
   // Whatever serves pages is closed even after a failure; a server left open would keep this script from ending.
@@ -149,6 +153,7 @@ for (const name of examples.filter((each) => ready.has(each))) {
     const pages = readdirSync(site).filter((each) => each.endsWith('.html'));
     const visit = async (address: string, file: string) => {
       const page = await browser.newPage({ viewport: { width: 150, height: 260 }, reducedMotion: 'reduce' });
+      page.setDefaultTimeout(120_000);
       const problems: string[] = [];
       page.on('pageerror', (error) => problems.push(error.message));
       page.on('console', (message) => message.type() === 'error' && problems.push(message.text()));
@@ -157,7 +162,7 @@ for (const name of examples.filter((each) => ready.has(each))) {
       });
       await page.goto(`${address}/${file}`);
       const records = page.locator('groove-frame');
-      await records.first().waitFor({ state: 'attached', timeout: 40_000 });
+      await records.first().waitFor({ state: 'attached' });
       const count = await records.count();
       for (let i = 0; i < count; i++) {
         await records.nth(i).scrollIntoViewIfNeeded();
@@ -181,13 +186,13 @@ for (const name of examples.filter((each) => ready.has(each))) {
       if (problems.length) failures.push(`${name}/${file}: ${problems.join('; ')}`);
       console.log(`${problems.length ? 'FAILED' : 'ok'}  ${name}/${file}, ${count} records, ${clock()}`);
     };
-    // Two pages at a time: the browser draws in software here and already uses several processor cores for each.
+    // Two pages at a time at most: the browser draws in software here and already uses several processor cores for each.
     const worker = async () => {
       for (let file = pages.shift(); file; file = pages.shift())
         // One broken page does not keep the others from being tried.
         await visit(url, file).catch((error) => fail(`${name}/${file}`, error));
     };
-    await Promise.all([worker(), worker()]);
+    await Promise.all(availableParallelism() < 8 ? [worker()] : [worker(), worker()]);
     // The development server picks other files of a package than a build does.
     if (name === 'react') {
       const { createServer: develop } = await import('vite');

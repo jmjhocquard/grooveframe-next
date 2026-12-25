@@ -79,7 +79,7 @@ test('stand-alone: the iframe page shows a configuration and talks to the page a
     <iframe title="Record" width="200" height="200" src="${address.replaceAll('&', '&amp;')}"></iframe>`;
   await page.goto(shop);
   const said = () => page.evaluate('said.map((m) => m.grooveframe)') as Promise<string[]>;
-  await expect.poll(said, { timeout: 30_000 }).toContain('ready');
+  await expect.poll(said).toContain('ready');
   const frame = page.frameLocator('iframe');
   await expect(frame.getByRole('group', { name: 'Ünïcode record' })).toBeVisible();
   await page.evaluate(

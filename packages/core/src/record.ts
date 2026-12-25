@@ -77,15 +77,26 @@ export function recordDimensions({
   }
 }
 
-/** Half the cross-section, from the spindle hole outwards: [radius, height above the middle plane]. */
-export function recordProfile(d: RecordDimensions): [number, number][] {
+const HOLLOW = 0.4;
+
+/** A point of a cross-section: radius, height, and what the piece that ends here counts for in the light, if not its length. */
+type ProfilePoint = [radius: number, height: number, weight?: number];
+
+/** Half the cross-section, from the spindle hole outwards, as heights above the middle plane. */
+export function recordProfile(d: RecordDimensions): ProfilePoint[] {
   const label = d.labelThickness / 2;
   const groove = d.grooveThickness / 2;
-  const profile: [number, number][] = [
+  const profile: ProfilePoint[] = [
     [d.hole, 0],
     [d.hole, label - 0.12],
     [d.hole + 0.12, label],
-    [d.raised - 0.5, label],
+    // Hollow where the paper hides it. The paper lies so close to the vinyl that a browser which draws in software would mix the two.
+    [d.hole + 0.6, label],
+    [d.hole + 0.9, label - HOLLOW],
+    [d.label - 0.9, label - HOLLOW],
+    [d.label - 0.6, label],
+    // What shows is the rim of one wide flat face, and is as flat as that.
+    [d.raised - 0.5, label, d.raised - d.hole - 0.62],
   ];
   // The step from the raised centre down to the playing surface is a soft S.
   const step = Math.min(1.4, d.lockedGroove - d.raised - 0.4);
@@ -143,14 +154,14 @@ export function recordMeshes(options: RecordOptions, segments = 256): { vinyl: M
  * Turns a cross-section about Z. Neighbouring pieces share a normal unless they meet at more than 40 degrees. The longer
  * piece counts for more, or a tiny rounded step would make the wide flat face beside it shine like a cone.
  */
-export function lathe(profile: readonly (readonly [number, number])[], segments: number): MeshData {
+export function lathe(profile: readonly Readonly<ProfilePoint>[], segments: number): MeshData {
   const rows: { r: number; z: number; nr: number; nz: number }[] = [];
   const pieces = profile.slice(1).map((end, i) => {
-    const start = profile[i] as readonly [number, number];
+    const start = profile[i] as Readonly<ProfilePoint>;
     const dr = end[0] - start[0];
     const dz = end[1] - start[1];
     const length = Math.hypot(dr, dz) || 1;
-    return { start, end, nr: -dz / length, nz: dr / length, length };
+    return { start, end, nr: -dz / length, nz: dr / length, length: end[2] ?? length };
   });
   const joined = (a: (typeof pieces)[number] | undefined, b: (typeof pieces)[number]) =>
     a !== undefined && a.nr * b.nr + a.nz * b.nz > Math.cos((40 * Math.PI) / 180);

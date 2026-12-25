@@ -34,6 +34,18 @@ describe.each(kinds)('record %o', (options) => {
     }
   });
 
+  it('keeps the vinyl well away from the label that hides it, and level with it where it shows', () => {
+    const top = d.labelThickness / 2;
+    const profile = recordProfile(d);
+    const height = (r: number) => {
+      const i = profile.findIndex(([end]) => end > r);
+      const [[r0, z0], [r1, z1]] = [profile[i - 1], profile[i]] as [[number, number], [number, number]];
+      return z0 + ((z1 - z0) * (r - r0)) / (r1 - r0);
+    };
+    for (let r = d.hole + 1; r < d.label - 1; r += 0.5) expect(top - height(r)).toBeGreaterThan(0.3);
+    for (const r of [d.hole + 0.2, d.label - 0.1, d.label + 0.1]) expect(height(r)).toBeCloseTo(top, 6);
+  });
+
   it('builds sound meshes that face outwards', () => {
     for (const mesh of Object.values(recordMeshes(options, 48))) {
       expect(frameErrors(mesh)).toBeLessThan(1e-4);

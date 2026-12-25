@@ -12,7 +12,7 @@ const open = async (page: Page) => {
     if (message.type() === 'error') problems.push(message.text());
   });
   await page.goto('/');
-  await page.locator('html[data-loaded]').waitFor({ timeout: 15_000 });
+  await page.locator('html[data-loaded]').waitFor();
   return problems;
 };
 

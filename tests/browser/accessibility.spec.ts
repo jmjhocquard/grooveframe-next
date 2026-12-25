@@ -6,7 +6,7 @@ const RULES = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-pra
 
 test('has no findings in an automatic accessibility check, in every mode', async ({ page }) => {
   await page.goto('/');
-  await page.locator('html[data-loaded]').waitFor({ timeout: 15_000 });
+  await page.locator('html[data-loaded]').waitFor();
   await page.evaluate(() => {
     (document.querySelector('main') as HTMLElement).insertAdjacentHTML(
       'beforeend',
@@ -24,7 +24,7 @@ test('has no findings in an automatic accessibility check, in every mode', async
 
 test('can be reached and left with the keyboard, in a sensible order', async ({ page }) => {
   await page.goto('/');
-  await page.locator('html[data-loaded]').waitFor({ timeout: 15_000 });
+  await page.locator('html[data-loaded]').waitFor();
   await page.evaluate(() => {
     document.body.insertAdjacentHTML(
       'beforeend',
@@ -58,7 +58,7 @@ test('can be reached and left with the keyboard, in a sensible order', async ({ 
 
 test('can be turned, tilted and zoomed with single clicks', async ({ page }) => {
   await page.goto('/');
-  await page.locator('html[data-loaded]').waitFor({ timeout: 15_000 });
+  await page.locator('html[data-loaded]').waitFor();
   await page.evaluate(() => {
     document.body.insertAdjacentHTML(
       'beforeend',

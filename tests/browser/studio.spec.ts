@@ -16,7 +16,7 @@ test.beforeEach(async ({ page }) => {
   problems.set(page, found);
   page.on('pageerror', (error) => found.push(error.message));
   await page.goto(STUDIO);
-  await page.locator('groove-frame[data-shown]').waitFor({ timeout: 40_000 });
+  await page.locator('groove-frame[data-shown]').waitFor();
 });
 test.afterEach(({ page }) => {
   expect(problems.get(page)).toEqual([]);
@@ -62,7 +62,7 @@ test('changes the product, takes changes back, and still has them after a reload
   await expect.poll(async () => (await shown(page)).packaging?.finish).toBe('linen');
   await expect.poll(async () => JSON.stringify((await saved(page)).projects)).toContain('linen');
   await page.reload();
-  await page.locator('groove-frame[data-shown]').waitFor({ timeout: 40_000 });
+  await page.locator('groove-frame[data-shown]').waitFor();
   expect((await shown(page)).packaging?.finish).toBe('linen');
   await expect(title(page)).toHaveText('Signal Garden');
 });
@@ -70,14 +70,14 @@ test('changes the product, takes changes back, and still has them after a reload
 test('opens a scene that a link asks for, once, and keeps the work that was there', async ({ page }) => {
   const before = await page.evaluate(() => sessionStorage.getItem('grooveframe-studio-last'));
   await page.goto(`${STUDIO}?scene=box`);
-  await page.locator('groove-frame[data-shown]').waitFor({ timeout: 40_000 });
+  await page.locator('groove-frame[data-shown]').waitFor();
   await expect.poll(async () => (await shown(page)).packaging?.type).toBe('box');
   expect(new URL(page.url()).search).toBe('');
   const made = await page.evaluate(() => sessionStorage.getItem('grooveframe-studio-last'));
   expect(made).not.toBe(before);
   // Loading the page again goes on with it instead of beginning another.
   await page.reload();
-  await page.locator('groove-frame[data-shown]').waitFor({ timeout: 40_000 });
+  await page.locator('groove-frame[data-shown]').waitFor();
   await expect.poll(async () => (await shown(page)).packaging?.type).toBe('box');
   expect(await page.evaluate(() => sessionStorage.getItem('grooveframe-studio-last'))).toBe(made);
 });
@@ -116,7 +116,7 @@ test('marks only what was changed since the project started, and leads back to t
   await expect(marks).toHaveCount(1);
   await expect.poll(async () => JSON.stringify((await saved(page)).projects)).toContain('0.81');
   await page.reload();
-  await page.locator('groove-frame[data-shown]').waitFor({ timeout: 40_000 });
+  await page.locator('groove-frame[data-shown]').waitFor();
   await map(page, 'Record').click();
   await expect(amount).toHaveValue('81');
   await page.getByRole('button', { name: 'Reset amount' }).click();
@@ -144,7 +144,7 @@ test('says at the first visit that this is an example, and never again', async (
   await welcome.getByRole('button', { name: 'Close the welcome' }).click();
   await expect(welcome).toHaveCount(0);
   await page.reload();
-  await page.locator('groove-frame[data-shown]').waitFor({ timeout: 40_000 });
+  await page.locator('groove-frame[data-shown]').waitFor();
   await expect(welcome).toHaveCount(0);
 });
 
@@ -592,12 +592,12 @@ test('does not open a project again that took the page down', async ({ page }) =
     addEventListener('pagehide', () => localStorage.setItem('grooveframe-studio-opening', id));
   });
   await page.reload();
-  await page.locator('groove-frame[data-shown]').waitFor({ timeout: 40_000 });
+  await page.locator('groove-frame[data-shown]').waitFor();
   await expect(page.getByRole('alert')).toContainText('was not opened');
   expect((await saved(page)).projects).toHaveLength(2);
   // Leaving in good order is not mistaken for that.
   await page.reload();
-  await page.locator('groove-frame[data-shown]').waitFor({ timeout: 40_000 });
+  await page.locator('groove-frame[data-shown]').waitFor();
   await expect(page.getByRole('alert')).toHaveCount(0);
   expect((await saved(page)).projects).toHaveLength(2);
 });
@@ -649,7 +649,7 @@ test('keeps two windows from writing over each other', async ({ page, context })
   test.slow();
   const other = await context.newPage();
   await other.goto(STUDIO);
-  await other.locator('groove-frame[data-shown]').waitFor({ timeout: 40_000 });
+  await other.locator('groove-frame[data-shown]').waitFor();
   await expect(other.getByRole('alert')).toContainText('so this one shows');
   expect((await saved(page)).projects).toHaveLength(2);
   await projects(other).click();
@@ -874,7 +874,7 @@ test('saves a picture of the chosen size and code without private addresses', as
   await page.getByLabel('Longest side').selectOption('512 px');
   await page.getByLabel('Rendering').selectOption('Draft');
   const [file] = await Promise.all([
-    page.waitForEvent('download', { timeout: 50_000 }),
+    page.waitForEvent('download'),
     page.getByRole('button', { name: 'Save picture, 512 × 288' }).click(),
   ]);
   const png = await readFile(await file.path());
@@ -933,7 +933,7 @@ const compare = async (page: Page, picture: Buffer) => {
 };
 const savePicture = async (page: Page) => {
   const [file] = await Promise.all([
-    page.waitForEvent('download', { timeout: 100_000 }),
+    page.waitForEvent('download'),
     page.getByRole('button', { name: /^Save picture/ }).click(),
   ]);
   return readFile(await file.path());
@@ -969,7 +969,7 @@ const isFramed = async (page: Page, picture: Buffer) => {
 
 test('frames on the stage exactly what is saved, in every shape', async ({ page }) => {
   // Five pictures, drawn by a processor.
-  test.setTimeout(300_000);
+  test.setTimeout(5 * test.info().timeout);
   await map(page, 'Export').click();
   await page.getByLabel('Longest side').selectOption('512 px');
   await page.getByLabel('Rendering').selectOption('Draft');
@@ -1064,7 +1064,7 @@ test('keeps every control beside the product, at every size', async ({ page }) =
 
 test('saves a film, and says before what it will be', async ({ page, browserName }) => {
   // Drawn by a processor, each picture takes ten seconds on an idle machine and forty on a busy one.
-  test.setTimeout(300_000);
+  test.setTimeout(5 * test.info().timeout);
   await map(page, 'Motion').click();
   await page.getByRole('button', { name: 'Record at 33⅓' }).click();
   // Two pictures are enough here.
@@ -1090,7 +1090,7 @@ test('saves a film, and says before what it will be', async ({ page, browserName
   await film.getByLabel('Format').selectOption('WebM');
   const save = film.getByRole('button', { name: 'Save video, 0.1 s' });
   if (browserName !== 'chromium') return;
-  const [file] = await Promise.all([page.waitForEvent('download', { timeout: 200_000 }), save.click()]);
+  const [file] = await Promise.all([page.waitForEvent('download'), save.click()]);
   expect(file.suggestedFilename()).toMatch(/\.webm$/);
   // The mark at the start of every WebM file.
   expect((await readFile(await file.path())).readUInt32BE(0)).toBe(0x1a45dfa3);

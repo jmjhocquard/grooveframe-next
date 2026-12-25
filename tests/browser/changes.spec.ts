@@ -11,7 +11,7 @@ const cover = (color: string) =>
 
 const open = async (page: Page) => {
   await page.goto('/');
-  await page.locator('html[data-loaded]').waitFor({ timeout: 15_000 });
+  await page.locator('html[data-loaded]').waitFor();
 };
 
 /** Serves an image that arrives only when the returned function is called. */
