@@ -351,9 +351,19 @@ export class GrooveframeElement extends Base {
       const issues = [...found];
       if (name && !runtime.ANIMATION_NAMES.some((known) => known === name))
         issues.push({ path: 'animation', message: `there is no ready-made animation "${name}"` });
+      // A browser can refuse a graphics context for a moment, for example while it clears away the page before.
+      for (const wait of [250, 1000, 2500, 0]) {
+        try {
+          if (!this.#view) this.#open(runtime);
+          break;
+        } catch (reason) {
+          if (!wait || !(reason instanceof Error && reason.name === 'NoContextError')) throw reason;
+        }
+        await new Promise((next) => setTimeout(next, wait));
+        if (load.signal.aborted) return;
+      }
       const [before, moved] = [JSON.stringify(this.#parsed?.animation), this.#moves];
       this.#parsed = config;
-      if (!this.#view) this.#open(runtime);
       this.#dress();
       this.#cue(JSON.stringify(config.animation) !== before, moved);
       const pose = this.#pose() as Pose;

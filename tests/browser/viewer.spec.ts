@@ -123,6 +123,57 @@ test('keeps the fallback and reports an error when the configuration cannot be r
   await expect(page.getByAltText('Still picture')).toBeVisible();
 });
 
+/** A browser that refuses the first `times` requests for a graphics context. */
+const refuse = (page: Page, times: number) =>
+  page.addInitScript((times) => {
+    let left = times;
+    const original = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, ...args: unknown[]) {
+      if (String(args[0]).startsWith('webgl') && left-- > 0) return null;
+      return (original as (...all: unknown[]) => unknown).apply(this, args);
+    } as typeof original;
+  }, times);
+
+test('asks again when the browser refuses a graphics context for a moment', async ({ page }) => {
+  await refuse(page, 2);
+  const problems = await open(page);
+  const result = await page.evaluate(async () => {
+    let errors = 0;
+    document.addEventListener('grooveframe:error', () => errors++);
+    const clips = [{ target: 'yaw', start: 0, duration: 4, from: 0, to: 360, ease: 'linear' }] as const;
+    const element = viewer.mount(document.body, {
+      animation: { duration: 4, loop: true, clips: [...clips] },
+    });
+    // A change in the meantime takes over. There is still one picture only, and the animation starts.
+    setTimeout(() => element.setAttribute('alt', 'Changed'), 50);
+    setTimeout(() => element.setAttribute('packaging', 'gatefold'), 100);
+    await element.ready;
+    return { errors, playing: element.playing };
+  });
+  expect(result).toEqual({ errors: 0, playing: true });
+  expect(problems).toEqual([]);
+  await expect(page.locator('groove-frame .shown canvas')).toHaveCount(1);
+});
+
+test('keeps the fallback and says so when the browser cannot draw in 3D', async ({ page }) => {
+  await refuse(page, 1000);
+  await open(page);
+  const message = await page.evaluate(
+    () =>
+      new Promise<string>((done) => {
+        document.addEventListener('grooveframe:error', (event) =>
+          done((event as CustomEvent<{ error: Error }>).detail.error.message),
+        );
+        document.body.insertAdjacentHTML(
+          'beforeend',
+          '<groove-frame><img src="cover.svg" alt="Still picture"></groove-frame>',
+        );
+      }),
+  );
+  expect(message).toMatch(/WebGL 2/);
+  await expect(page.getByAltText('Still picture')).toBeVisible();
+});
+
 test('shows the product without an image that is missing, damaged or refused', async ({ page }) => {
   await open(page);
   await page.route('**/gone.png', (route) => route.fulfill({ status: 404 }));

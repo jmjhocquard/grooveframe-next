@@ -2,7 +2,7 @@
 
 Chrome and Edge 119, Firefox 124, Safari 17.4, and anything newer. WebGL 2 is needed. The tests run in Chromium, Firefox and WebKit, the engines of these browsers, on Linux. Safari itself and real phones have not been tested yet; [tell us]({repository}/issues) what you see there.
 
-Where WebGL is missing, `grooveframe:error` fires and the content of the element stays: a picture of the cover, if you put one there.
+Where WebGL is missing, `grooveframe:error` fires after a few attempts, about four seconds, and the content of the element stays: a picture of the cover, if you put one there.
 
 Films depend on the encoder of the browser. [Ask before you offer one](export.html).
 

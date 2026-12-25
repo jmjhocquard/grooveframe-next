@@ -103,6 +103,14 @@ export class Shared<T extends { dispose(): void }> {
 
 const passVertex = `in vec3 position; out vec2 vUv; void main() { vUv = position.xy * 0.5 + 0.5; gl_Position = vec4(position.xy, 0.0, 1.0); }`;
 
+/** The browser gives no graphics context: it cannot, it may not, or it is busy. */
+export class NoContextError extends Error {
+  override name = 'NoContextError';
+  constructor() {
+    super('This browser cannot draw in 3D at the moment: WebGL 2 is missing, switched off or busy.');
+  }
+}
+
 /**
  * The one WebGL context of a page. Browsers allow only a few contexts and each would compile the shaders again, so
  * every viewer draws here and copies the picture to its own canvas.
@@ -133,15 +141,17 @@ export class RenderHost extends EventTarget {
   constructor() {
     super();
     this.canvas = document.createElement('canvas');
-    this.renderer = new WebGLRenderer({
-      canvas: this.canvas,
+    const attributes: WebGLContextAttributes = {
       antialias: false,
       alpha: true,
       premultipliedAlpha: true,
       depth: false,
       stencil: false,
       powerPreference: 'high-performance',
-    });
+    };
+    const context = this.canvas.getContext('webgl2', attributes);
+    if (!context) throw new NoContextError();
+    this.renderer = new WebGLRenderer({ canvas: this.canvas, context, ...attributes });
     this.renderer.autoClear = false;
     this.renderer.setPixelRatio(1);
     const { capabilities } = this.renderer;
