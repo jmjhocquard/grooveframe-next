@@ -768,42 +768,67 @@ test('shows and crops images at an address, and takes one in words', async ({ pa
   expect((await shown(page)).size).toBe(7);
 });
 
-test('a project that was given up while it loaded opens at the second try', async ({ page }) => {
-  await projects(page).click();
-  await page.getByRole('button', { name: 'New project' }).click();
-  await expect(title(page)).toHaveText('Untitled record');
-  // After this, its images are still known to the page, so reading the project is what has to take long.
-  await page.evaluate(() => {
-    const { get } = IDBObjectStore.prototype;
-    const window_ = window as unknown as { go: () => void };
-    const wait = new Promise<void>((done) => {
-      window_.go = done;
+for (const moment of ['it is read', 'the list is read'] as const)
+  test(`a project that was given up while ${moment} opens at the second try`, async ({ page }) => {
+    await projects(page).click();
+    await page.getByRole('button', { name: 'New project' }).click();
+    await expect(title(page)).toHaveText('Untitled record');
+    await expect(page.locator('dialog')).toHaveCount(0);
+    // After this, its images are still known to the page, so reading the project is what has to take long.
+    await page.evaluate(() => {
+      const late = window as unknown as Record<'list' | 'project', { asked: boolean; go: () => void }>;
+      // The answer to the first request arrives when the test says so.
+      const slow = (request: IDBRequest, name: 'list' | 'project') => {
+        if (late[name]) return request;
+        const { promise, resolve } = Promise.withResolvers<void>();
+        late[name] = { asked: true, go: resolve };
+        const { addEventListener } = request;
+        request.addEventListener = (type: string, listener: EventListener) =>
+          addEventListener.call(
+            request,
+            type,
+            (event) => void promise.then(() => listener.call(request, event)),
+          );
+        return request;
+      };
+      const { get } = IDBObjectStore.prototype;
+      IDBObjectStore.prototype.get = function (key) {
+        const request = get.call(this, key);
+        return this.name === 'projects' ? slow(request, 'project') : request;
+      };
+      const { getAll } = IDBIndex.prototype;
+      IDBIndex.prototype.getAll = function (...range) {
+        return slow(getAll.apply(this, range), 'list');
+      };
     });
-    let first = true;
-    IDBObjectStore.prototype.get = function (key) {
-      const request = get.call(this, key);
-      if (this.name !== 'projects' || !first) return request;
-      first = false;
-      // The answer of the first request arrives late.
-      const { addEventListener } = request;
-      request.addEventListener = (type: string, listener: EventListener) =>
-        addEventListener.call(request, type, (event) => void wait.then(() => listener.call(request, event)));
-      return request;
-    };
+    const asked = (name: string) =>
+      page.waitForFunction((name) => (window as unknown as Record<string, unknown>)[name], name);
+    const go = (name: string) =>
+      page.evaluate((name) => (window as unknown as Record<string, { go: () => void }>)[name]?.go(), name);
+    const entry = page.locator('.stored .entry:not([aria-current])');
+    await projects(page).click();
+    await entry.click();
+    await expect(page.locator('dialog')).toHaveAttribute('aria-busy', 'true');
+    await asked('list');
+    if (moment === 'it is read') {
+      await go('list');
+      await asked('project');
+    }
+    await page.keyboard.press('Escape');
+    await expect(page.locator('dialog')).toHaveCount(0);
+    await go('list');
+    await projects(page).click();
+    await entry.click();
+    if (moment === 'the list is read') {
+      // Only the second try asks for the project.
+      await asked('project');
+      await go('project');
+    }
+    await expect(title(page)).toHaveText('Signal Garden');
+    await go('project');
+    await expect(page.getByRole('alert')).toHaveCount(0);
+    await expect(title(page)).toHaveText('Signal Garden');
   });
-  const entry = page.locator('.stored .entry:not([aria-current])');
-  await projects(page).click();
-  await entry.click();
-  await expect(page.locator('dialog')).toHaveAttribute('aria-busy', 'true');
-  await page.keyboard.press('Escape');
-  await expect(page.locator('dialog')).toHaveCount(0);
-  await projects(page).click();
-  await entry.click();
-  await expect(title(page)).toHaveText('Signal Garden');
-  await page.evaluate(() => (window as unknown as { go: () => void }).go());
-  await expect(page.getByRole('alert')).toHaveCount(0);
-  await expect(title(page)).toHaveText('Signal Garden');
-});
 
 test('moves a scale of ratios by keys all the way', async ({ page }) => {
   await map(page, 'Front').click();

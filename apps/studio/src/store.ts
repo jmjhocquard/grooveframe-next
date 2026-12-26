@@ -270,24 +270,33 @@ function open(id: string, project: Project, start: GrooveframeConfig, held: Rele
 let wish = 0;
 /** Asked right before the stage is taken over: whether that is still wanted, and what was there is safe. */
 type Clear = () => Promise<boolean>;
+/** Whether nobody has given this up meanwhile. */
+type Wanted = () => boolean;
 
 /** Does one thing that puts another project on the stage. */
-async function replace(work: (clear: Clear) => Promise<void>): Promise<void> {
+async function replace(work: (clear: Clear, wanted: Wanted) => Promise<void>): Promise<void> {
   if (state.busy) return;
   const mine = ++wish;
+  const wanted = () => mine === wish;
   set({ busy: true });
   try {
-    await work(async () => mine === wish && (await keep()) && mine === wish);
+    await work(async () => wanted() && (await keep()) && wanted(), wanted);
   } catch (error) {
-    if (mine === wish) complain(error);
+    if (wanted()) complain(error);
   } finally {
-    if (mine === wish) set({ busy: false });
+    if (wanted()) set({ busy: false });
   }
 }
 
 /** Puts a stored project on the stage. Says no when another window has it, or when it is gone. */
-async function load(id: string, clear: Clear, patience = 0): Promise<boolean> {
+async function load(id: string, clear: Clear, wanted: Wanted, patience = 0): Promise<boolean> {
+  // What was given up must not take the project out of the hands of a second try.
+  if (!wanted()) return true;
   const held = await hold(id, patience);
+  if (!wanted()) {
+    held?.();
+    return true;
+  }
   if (!held) return false;
   loading = held;
   let done = false;
@@ -320,10 +329,10 @@ const elsewhere = (id: string) => {
 };
 
 export const openProject = (id: string): Promise<void> =>
-  replace(async (clear) => {
+  replace(async (clear, wanted) => {
     if (id === state.id) return;
     await listProjects();
-    if (!(await load(id, clear))) say(elsewhere(id), true);
+    if (!(await load(id, clear, wanted))) say(elsewhere(id), true);
   });
 
 /**
@@ -438,10 +447,11 @@ async function remove(id: string): Promise<void> {
       throw error;
     }
     set({ saving: 'saved' });
-    const clear = async () => state.id === id;
+    const wanted = () => state.id === id;
+    const clear = async () => wanted();
     let next = false;
     for (const each of await library.list()) {
-      next = await load(each.id, clear);
+      next = await load(each.id, clear, wanted);
       if (next) break;
     }
     if (!next) await begin('Untitled record', {}, clear);
@@ -592,9 +602,9 @@ export async function boot(): Promise<void> {
   }
   if (scene) await startFromPreset(scene.id, scene.title);
   if (!state.ready)
-    await replace(async (clear) => {
+    await replace(async (clear, wanted) => {
       for (const each of first ? [first, ...usable.filter((other) => other !== first)] : usable) {
-        if (await load(each.id, clear, each === first ? RELOAD : 0)) return;
+        if (await load(each.id, clear, wanted, each === first ? RELOAD : 0)) return;
         if (each === first) taken = each;
       }
     });
